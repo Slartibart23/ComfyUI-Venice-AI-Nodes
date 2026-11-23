@@ -125,8 +125,9 @@ def _resolve_output_dir(custom_path: str) -> str:
     return os.path.abspath(os.path.expanduser(custom_path.strip().strip('"')))
 
 
-def _next_basename(directory: str, name: str) -> str:
-    """name_00001, continuing the highest existing counter in the folder."""
+def _next_basename(directory: str, name: str, start_number: int = 0) -> str:
+    """name_00001, continuing the highest existing counter in the folder.
+    If start_number > 0, counting continues from at least that number."""
     pat = re.compile(re.escape(name) + r"_(\d{5})(?:[._]|$)")
     max_n = 0
     if os.path.isdir(directory):
@@ -134,7 +135,7 @@ def _next_basename(directory: str, name: str) -> str:
             m = pat.match(f)
             if m:
                 max_n = max(max_n, int(m.group(1)))
-    n = max_n + 1
+    n = max(max_n + 1, int(start_number))
     while True:
         base = f"{name}_{n:05d}"
         if not os.path.exists(os.path.join(directory, base + ".mp4")):
@@ -434,6 +435,15 @@ class VideoSavePlus:
                     "max": 0xFFFFFFFFFFFFFFFF,
                     "tooltip": "Only used for the %seed% placeholder in filename_prefix.",
                 }),
+                "start_number_enabled": ("BOOLEAN", {
+                    "default": False,
+                    "tooltip": "On: counting continues from at least start_number. "
+                               "A higher existing number always wins (highest + 1).",
+                }),
+                "start_number": ("INT", {
+                    "default": 1, "min": 1, "max": 99999,
+                    "tooltip": "Minimum counter (only if start_number_enabled).",
+                }),
             },
             "hidden": {
                 "prompt": "PROMPT",
@@ -448,7 +458,8 @@ class VideoSavePlus:
              png_compression, save_frame, frame_format, frame_quality,
              copy_to_folder="", save_workflow_json=False, video=None,
              images=None, audio=None, source_video_path=None, prompt_text=None,
-             seed=None, prompt=None, extra_pnginfo=None, unique_id=None):
+             seed=None, start_number_enabled=False, start_number=1,
+             prompt=None, extra_pnginfo=None, unique_id=None):
 
         ffmpeg = _find_ffmpeg()
         source = (source_video_path or "").strip().strip('"')
@@ -488,7 +499,7 @@ class VideoSavePlus:
         name = _sanitize_name(name)
         out_dir = os.path.normpath(os.path.join(out_root, sub)) if sub else out_root
         os.makedirs(out_dir, exist_ok=True)
-        base = _next_basename(out_dir, name)
+        base = _next_basename(out_dir, name, start_number if start_number_enabled else 0)
         video_path = os.path.join(out_dir, base + ".mp4")
 
         tmpdir = tempfile.mkdtemp(prefix="comfyui_vsp_")

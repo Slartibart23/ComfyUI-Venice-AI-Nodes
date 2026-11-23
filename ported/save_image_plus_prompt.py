@@ -73,6 +73,8 @@ class SaveImagePlusPrompt:
             },
             "optional": {
                 "prompt_text": ("STRING", {"forceInput": True}),
+                "start_number_enabled": ("BOOLEAN", {"default": False}),
+                "start_number": ("INT", {"default": 1, "min": 1, "max": 99999}),
             },
             "hidden": {
                 "prompt": "PROMPT",
@@ -88,7 +90,8 @@ class SaveImagePlusPrompt:
 
     def save_image_plus_prompt(self, images, custom_path, filename_prefix, timestamp,
                                format, quality, dpi, meta_data, save_workflow_as_json,
-                               preview, prompt_text="", prompt=None, extra_pnginfo=None,
+                               preview, prompt_text="", start_number_enabled=False,
+                               start_number=1, prompt=None, extra_pnginfo=None,
                                unique_id=None):
         now = datetime.datetime.now()
 
@@ -137,9 +140,11 @@ class SaveImagePlusPrompt:
             )
             max_counter = 0
             digits = None
+            found = False
             for existing in os.listdir(output_dir):
                 m = pattern.match(existing)
                 if m:
+                    found = True
                     num = int(m.group(1))
                     if num >= max_counter:
                         max_counter = num
@@ -148,6 +153,9 @@ class SaveImagePlusPrompt:
                 digits = 5  # Standard-Stellenzahl, falls der Ordner noch leer ist
 
             counter = max_counter + 1
+            if start_number_enabled:
+                # ab Startnummer weiterzaehlen, hoehere vorhandene Nummern gewinnen
+                counter = max(counter, int(start_number))
             while True:
                 file_stem = f"{base_name}_{counter:0{digits}d}"
                 image_file_name = os.path.join(output_dir, f"{file_stem}.{format}")
