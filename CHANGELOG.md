@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+- New: **Venice AI · slarti-prompt**: copy of [slarti-prompt](https://github.com/Slartibart23/slarti-prompt) v1.0.0 with its own node ID:
+  `part_1` and `part_2` with 0–10 inserts before, between and after them, `{a|b|c}` and `__name__` wildcards from
+  `ComfyUI/user/slarti-prompt/wildcards/`, wildcards off freezes the seed
+
 ## 1.1.0
 - New: **Venice AI · Image Edit**: every Venice edit model (29 today); one image → edit, several
   images → multi-edit (image_1 … image_6 plus an extra_images batch, different sizes allowed);

@@ -76,6 +76,8 @@ def _install_stubs():
             return self.path
 
     latest.InputImpl = types.SimpleNamespace(VideoFromFile=VideoFromFile)
+    # slarti-prompt is a V3 node; only the parts its module and execute() touch
+    latest.io = types.SimpleNamespace(ComfyNode=object, NodeOutput=lambda *values: values)
     sys.modules["comfy_api"] = types.ModuleType("comfy_api")
     sys.modules["comfy_api.latest"] = latest
 
@@ -569,12 +571,24 @@ class PortedNodesTests(unittest.TestCase):
         pkg = __import__(os.path.basename(PACK))
         ids = set(pkg.NODE_CLASS_MAPPINGS)
         self.assertEqual(ids, {"VeniceAI_Image", "VeniceAI_ImageEdit", "VeniceAI_Video", "VeniceAI_VideoSavePlus",
-                               "VeniceAI_SaveImagePlusPrompt", "VeniceAI_LoadAndResizeImageWithFilename"})
+                               "VeniceAI_SaveImagePlusPrompt", "VeniceAI_LoadAndResizeImageWithFilename",
+                               "VeniceAI_SlartiPrompt"})
         for node_id, name in pkg.NODE_DISPLAY_NAME_MAPPINGS.items():
             self.assertTrue(name.startswith("Venice AI · "), name)
-        for cls in pkg.NODE_CLASS_MAPPINGS.values():
+        for node_id, cls in pkg.NODE_CLASS_MAPPINGS.items():
+            if node_id == "VeniceAI_SlartiPrompt":  # V3 node, category and inputs live in its schema
+                continue
             self.assertTrue(cls.CATEGORY.startswith("Venice AI"))
             cls.INPUT_TYPES()
+
+    def test_slarti_prompt(self):
+        node = __import__(os.path.basename(PACK) + ".ported.slarti_prompt", fromlist=["SlartiPrompt"])
+        out = node.SlartiPrompt.execute(part_1="Portrait, {green|green} dress, {glasses|}", part_2="soft light",
+                                        seed=3, inserts_middle={"inserts_middle": "1", "middle_1": "blonde hair"})[0]
+        self.assertIn(out, ("Portrait, green dress, glasses\n\nblonde hair\n\nsoft light",
+                            "Portrait, green dress\n\nblonde hair\n\nsoft light"))
+        out = node.SlartiPrompt.execute(part_1="{a|b} __haircolor__", part_2="", wildcards=False, seed=5)[0]
+        self.assertEqual(out, "{a|b} __haircolor__")
 
 
 def tearDownModule():

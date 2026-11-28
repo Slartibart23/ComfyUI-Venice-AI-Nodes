@@ -16,8 +16,9 @@ Im Auswahlmenü stehen bei jedem Modell der Preis und ob es zensiert oder unzens
 | **Venice AI · Video Save Plus 🎬** | Video mit Ton, Workflow-PNG/JSON und Prompt-TXT speichern |
 | **Venice AI · Save Image + Prompt TXT** | Bild speichern, Prompt als TXT daneben, Buttons zum Öffnen/Kopieren/Löschen |
 | **Venice AI · Load & Resize Image + Filename** | Bild laden, skalieren, Dateiname, Ordnerserie, Maske |
+| **Venice AI · slarti-prompt** | Prompt aus zwei Teilen und 0–10 Einschüben davor, dazwischen und danach, Wildcards `{a\|b\|c}` und `__name__` |
 
-Die letzten drei sind Kopien deiner eigenen Nodes mit **eigenen IDs und Namen**. Sie laufen
+Die letzten vier sind Kopien deiner eigenen Nodes mit **eigenen IDs und Namen**. Sie laufen
 problemlos neben den Originalen.
 
 ## Modellübersicht und Beispiel-Workflows
