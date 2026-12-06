@@ -76,7 +76,7 @@ Verbindung ohne Qualitätsverlust: `video_path` der Video-Node an `source_video_
 
 ## Die Edit-Node (Bild bearbeiten / Bilder kombinieren)
 
-* `image_1` ist das Bild, das bearbeitet wird. Weitere Referenzen kommen an `image_2` … `image_6`
+* `image_1` ist das Bild, das bearbeitet wird. Weitere Referenzen kommen an `image_2` … `image_10`
   oder als Stapel an `extra_images`. Die Bilder dürfen unterschiedlich groß sein.
 * Im Prompt auf die Bilder Bezug nehmen, z. B. „die Frau aus Bild 1 sitzt auf dem Sofa aus Bild 2“.
 * Im Auswahlmenü steht, wie viele Bilder ein Modell verarbeitet: `max 6 img`, `1 img` (nur eins)

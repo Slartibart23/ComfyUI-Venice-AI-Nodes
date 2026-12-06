@@ -273,7 +273,7 @@ class ImageNodeTests(unittest.TestCase):
         self.assertEqual((sent["payload"]["width"], sent["payload"]["height"]), (896, 1200))
 
     def test_unsupported_ratio_falls_back(self):
-        sent, out = self.run_node("grok-imagine-image-2-0", aspect_ratio="21:9")
+        sent, out = self.run_node("grok-imagine-image", aspect_ratio="21:9")
         self.assertEqual(sent["payload"]["aspect_ratio"], "1:1")
         self.assertIn("not offered", out["result"][2])
 
@@ -520,7 +520,7 @@ class EditNodeTests(unittest.TestCase):
 
     def test_labels_show_input_limit(self):
         self.assertIn(" · max 10 img · $0.05 · ", _label("edit", "qwen-image-2-1-pro-edit"))  # 1K = 2K price
-        self.assertIn(" · 1 img · ", _label("edit", "luma-uni-1-edit"))
+        self.assertIn(" · max 9 img · ", _label("edit", "luma-uni-1-edit"))
         self.assertIn("UNCENSORED", _label("edit", "qwen-edit-uncensored"))
         self.assertIn("$0.12+", _label("edit", "flux-2-max-edit"))  # extra input images cost more
 
@@ -557,13 +557,24 @@ class EditNodeTests(unittest.TestCase):
 
     def test_too_many_images_stops_before_billing(self):
         with self.assertRaises(api.VeniceError) as cm:
-            self.run_node("luma-uni-1-edit", torch.rand(1, 512, 512, 3), image_2=torch.rand(1, 512, 512, 3))
-        self.assertIn("at most 1", str(cm.exception))
+            self.run_node("ideogram-v4-6-edit", torch.rand(1, 512, 512, 3), extra_images=torch.rand(5, 512, 512, 3))
+        self.assertIn("at most 5", str(cm.exception))
         self.assertEqual(self.sent, {})
 
     def test_too_small_image(self):
         with self.assertRaises(api.VeniceError):
             self.run_node("qwen-edit-uncensored", torch.rand(1, 100, 100, 3))
+
+    def test_ten_inputs_plus_batch_up_to_16(self):
+        optional = edit_node.VeniceImageEdit.INPUT_TYPES()["optional"]
+        self.assertEqual([k for k in optional if k.startswith("image_")], [f"image_{i}" for i in range(2, 11)])
+        img = lambda: torch.rand(1, 256, 256, 3)  # noqa: E731
+        slots = {f"image_{i}": img() for i in range(2, 11)}
+        self.run_node("gpt-image-2-6-flare-edit", img(), extra_images=torch.rand(6, 256, 256, 3), **slots)
+        self.assertEqual(len(self.sent["payload"]["images"]), 16)
+        with self.assertRaises(api.VeniceError) as cm:  # 11 images for a 10-image model
+            self.run_node("seedream-v5-5-edit", img(), extra_images=img(), **slots)
+        self.assertIn("at most 10", str(cm.exception))
 
 
 class PortedNodesTests(unittest.TestCase):

@@ -5,8 +5,8 @@ import torch
 from . import api, catalog, media
 from .api import LOG, VeniceError
 
-MAX_INPUTS = 10           # largest limit Venice states today (Qwen Image 2.1 Pro Edit)
-EXTRA_SLOTS = 5           # image_2 .. image_6, more via extra_images (batch)
+MAX_INPUTS = 16           # largest limit Venice states today (GPT Image 2.x, MiniMax H3 Image)
+EXTRA_SLOTS = 9           # image_2 .. image_10, more via extra_images (batch)
 MIN_PIXELS = 65536
 MAX_PIXELS = 33177600
 

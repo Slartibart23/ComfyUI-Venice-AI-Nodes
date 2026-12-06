@@ -1,6 +1,6 @@
 {
- "fetched": "2026-10-23T15:18:21+00:00",
- "quotes_fetched": "2026-10-23T13:56:12+00:00",
+ "fetched": "2026-12-06T11:24:53+00:00",
+ "quotes_fetched": "2026-12-06T11:26:33+00:00",
  "image": {
   "venice-sd35": {
    "id": "venice-sd35",
@@ -41,6 +41,78 @@
    "style_references": false,
    "deprecation": null
   },
+  "seedream-v5-5": {
+   "id": "seedream-v5-5",
+   "name": "Seedream V5.5",
+   "privacy": "anonymized",
+   "uncensored": true,
+   "offline": false,
+   "constraints": {
+    "promptCharacterLimit": 10000,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "1.5K",
+     "2K",
+     "4K"
+    ],
+    "supportsTransparentBackground": true,
+    "aspectRatios": [
+     "1:1",
+     "3:2",
+     "16:9",
+     "21:9",
+     "9:16",
+     "2:3",
+     "3:4",
+     "4:3"
+    ],
+    "defaultAspectRatio": "1:1",
+    "steps": {
+     "default": 0,
+     "max": 0
+    },
+    "widthHeightDivisor": 1
+   },
+   "pricing": {
+    "resolutions": {
+     "1K": {
+      "usd": 0.0255,
+      "diem": 0.0255
+     },
+     "1.5K": {
+      "usd": 0.034,
+      "diem": 0.034
+     },
+     "2K": {
+      "usd": 0.051,
+      "diem": 0.051
+     },
+     "4K": {
+      "usd": 0.102,
+      "diem": 0.102
+     }
+    },
+    "upscale": {
+     "2x": {
+      "usd": 0.02,
+      "diem": 0.02
+     },
+     "4x": {
+      "usd": 0.08,
+      "diem": 0.08
+     }
+    }
+   },
+   "sets": [
+    "venice_recommendations"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
   "grok-imagine-image-2-0": {
    "id": "grok-imagine-image-2-0",
    "name": "Grok Imagine 2.0",
@@ -61,16 +133,25 @@
     ],
     "aspectRatios": [
      "1:1",
-     "16:9",
-     "9:16",
-     "3:4",
+     "4:3",
      "3:2",
-     "2:3"
+     "16:9",
+     "2:1",
+     "19.5:9",
+     "20:9",
+     "21:9",
+     "5:2",
+     "3:4",
+     "2:3",
+     "9:16",
+     "1:2",
+     "9:19.5",
+     "9:20"
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -128,43 +209,87 @@
    "style_references": false,
    "deprecation": null
   },
-  "grok-imagine-image-quality": {
-   "id": "grok-imagine-image-quality",
-   "name": "Grok Imagine High Quality (SOTA)",
-   "privacy": "private",
+  "krea-3": {
+   "id": "krea-3",
+   "name": "Krea 3",
+   "privacy": "anonymized",
    "uncensored": false,
    "offline": false,
    "constraints": {
-    "promptCharacterLimit": 7500,
+    "promptCharacterLimit": 10000,
     "defaultResolution": "1K",
     "resolutions": [
      "1K",
-     "2K"
+     "2K",
+     "4K"
+    ],
+    "defaultQuality": "high",
+    "qualities": [
+     "medium",
+     "high"
     ],
     "aspectRatios": [
      "1:1",
-     "16:9",
-     "9:16",
-     "3:4",
      "3:2",
-     "2:3"
+     "16:9",
+     "21:9",
+     "9:16",
+     "2:3",
+     "3:4",
+     "4:5"
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
    "pricing": {
     "resolutions": {
      "1K": {
-      "usd": 0.06,
-      "diem": 0.06
+      "usd": 0.07,
+      "diem": 0.07
      },
      "2K": {
-      "usd": 0.09,
-      "diem": 0.09
+      "usd": 0.1,
+      "diem": 0.1
+     },
+     "4K": {
+      "usd": 0.15,
+      "diem": 0.15
+     }
+    },
+    "quality": {
+     "1K": {
+      "medium": {
+       "usd": 0.04,
+       "diem": 0.04
+      },
+      "high": {
+       "usd": 0.07,
+       "diem": 0.07
+      }
+     },
+     "2K": {
+      "medium": {
+       "usd": 0.08,
+       "diem": 0.08
+      },
+      "high": {
+       "usd": 0.1,
+       "diem": 0.1
+      }
+     },
+     "4K": {
+      "medium": {
+       "usd": 0.13,
+       "diem": 0.13
+      },
+      "high": {
+       "usd": 0.15,
+       "diem": 0.15
+      }
      }
     },
     "upscale": {
@@ -178,10 +303,7 @@
      }
     }
    },
-   "sets": [
-    "venice_recommendations",
-    "featured"
-   ],
+   "sets": [],
    "traits": [],
    "source": "",
    "web_search": false,
@@ -203,20 +325,23 @@
     ],
     "aspectRatios": [
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "9:21"
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 8,
+     "max": 8
     },
-    "widthHeightDivisor": 1
+    "widthHeightDivisor": 8
    },
    "pricing": {
     "resolutions": {
@@ -269,8 +394,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -318,8 +443,8 @@
     ],
     "defaultAspectRatio": "auto",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -374,8 +499,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -405,10 +530,150 @@
      }
     }
    },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
+  "flux-3-1-image": {
+   "id": "flux-3-1-image",
+   "name": "Flux 3.1",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "promptCharacterLimit": 32000,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K",
+     "4K"
+    ],
+    "aspectRatios": [
+     "1:1",
+     "21:9",
+     "2:1",
+     "16:9",
+     "3:2",
+     "7:5",
+     "4:3",
+     "5:4",
+     "4:5",
+     "3:4",
+     "5:7",
+     "2:3",
+     "9:16",
+     "1:2"
+    ],
+    "defaultAspectRatio": "1:1",
+    "steps": {
+     "default": 0,
+     "max": 0
+    },
+    "widthHeightDivisor": 1
+   },
+   "pricing": {
+    "resolutions": {
+     "1K": {
+      "usd": 0.04,
+      "diem": 0.04
+     },
+     "2K": {
+      "usd": 0.07,
+      "diem": 0.07
+     },
+     "4K": {
+      "usd": 0.33,
+      "diem": 0.33
+     }
+    },
+    "upscale": {
+     "2x": {
+      "usd": 0.02,
+      "diem": 0.02
+     },
+     "4x": {
+      "usd": 0.08,
+      "diem": 0.08
+     }
+    }
+   },
    "sets": [
     "venice_recommendations",
     "featured"
    ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
+  "flux-3-1-image-fast": {
+   "id": "flux-3-1-image-fast",
+   "name": "Flux 3.1 Fast",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "promptCharacterLimit": 32000,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K",
+     "4K"
+    ],
+    "aspectRatios": [
+     "1:1",
+     "21:9",
+     "2:1",
+     "16:9",
+     "3:2",
+     "7:5",
+     "4:3",
+     "5:4",
+     "4:5",
+     "3:4",
+     "5:7",
+     "2:3",
+     "9:16",
+     "1:2"
+    ],
+    "defaultAspectRatio": "1:1",
+    "steps": {
+     "default": 0,
+     "max": 0
+    },
+    "widthHeightDivisor": 1
+   },
+   "pricing": {
+    "resolutions": {
+     "1K": {
+      "usd": 0.02,
+      "diem": 0.02
+     },
+     "2K": {
+      "usd": 0.05,
+      "diem": 0.05
+     },
+     "4K": {
+      "usd": 0.13,
+      "diem": 0.13
+     }
+    },
+    "upscale": {
+     "2x": {
+      "usd": 0.02,
+      "diem": 0.02
+     },
+     "4x": {
+      "usd": 0.08,
+      "diem": 0.08
+     }
+    }
+   },
+   "sets": [],
    "traits": [],
    "source": "",
    "web_search": false,
@@ -438,18 +703,21 @@
     "supportsTransparentBackground": true,
     "aspectRatios": [
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "9:21"
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -556,18 +824,21 @@
     "supportsTransparentBackground": true,
     "aspectRatios": [
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "9:21"
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -650,6 +921,242 @@
    "style_references": false,
    "deprecation": null
   },
+  "gpt-image-2-6-sunburst": {
+   "id": "gpt-image-2-6-sunburst",
+   "name": "GPT Image 2.6 Sunburst",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "promptCharacterLimit": 10000,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K",
+     "4K"
+    ],
+    "defaultQuality": "high",
+    "qualities": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "supportsTransparentBackground": true,
+    "aspectRatios": [
+     "1:1",
+     "5:4",
+     "4:3",
+     "3:2",
+     "16:9",
+     "21:9",
+     "4:5",
+     "3:4",
+     "2:3",
+     "9:16",
+     "9:21"
+    ],
+    "defaultAspectRatio": "1:1",
+    "steps": {
+     "default": 0,
+     "max": 0
+    },
+    "widthHeightDivisor": 1
+   },
+   "pricing": {
+    "resolutions": {
+     "1K": {
+      "usd": 0.09,
+      "diem": 0.09
+     },
+     "2K": {
+      "usd": 0.15,
+      "diem": 0.15
+     },
+     "4K": {
+      "usd": 0.24,
+      "diem": 0.24
+     }
+    },
+    "quality": {
+     "1K": {
+      "high": {
+       "usd": 0.09,
+       "diem": 0.09
+      },
+      "low": {
+       "usd": 0.05,
+       "diem": 0.05
+      },
+      "medium": {
+       "usd": 0.07,
+       "diem": 0.07
+      }
+     },
+     "2K": {
+      "high": {
+       "usd": 0.15,
+       "diem": 0.15
+      },
+      "low": {
+       "usd": 0.08,
+       "diem": 0.08
+      },
+      "medium": {
+       "usd": 0.13,
+       "diem": 0.13
+      }
+     },
+     "4K": {
+      "high": {
+       "usd": 0.24,
+       "diem": 0.24
+      },
+      "low": {
+       "usd": 0.12,
+       "diem": 0.12
+      },
+      "medium": {
+       "usd": 0.2,
+       "diem": 0.2
+      }
+     }
+    },
+    "upscale": {
+     "2x": {
+      "usd": 0.02,
+      "diem": 0.02
+     },
+     "4x": {
+      "usd": 0.08,
+      "diem": 0.08
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
+  "gpt-image-2-6-flare": {
+   "id": "gpt-image-2-6-flare",
+   "name": "GPT Image 2.6 Flare",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "promptCharacterLimit": 10000,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K",
+     "4K"
+    ],
+    "defaultQuality": "high",
+    "qualities": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "supportsTransparentBackground": true,
+    "aspectRatios": [
+     "1:1",
+     "5:4",
+     "4:3",
+     "3:2",
+     "16:9",
+     "21:9",
+     "4:5",
+     "3:4",
+     "2:3",
+     "9:16",
+     "9:21"
+    ],
+    "defaultAspectRatio": "1:1",
+    "steps": {
+     "default": 0,
+     "max": 0
+    },
+    "widthHeightDivisor": 1
+   },
+   "pricing": {
+    "resolutions": {
+     "1K": {
+      "usd": 0.09,
+      "diem": 0.09
+     },
+     "2K": {
+      "usd": 0.15,
+      "diem": 0.15
+     },
+     "4K": {
+      "usd": 0.24,
+      "diem": 0.24
+     }
+    },
+    "quality": {
+     "1K": {
+      "high": {
+       "usd": 0.09,
+       "diem": 0.09
+      },
+      "low": {
+       "usd": 0.05,
+       "diem": 0.05
+      },
+      "medium": {
+       "usd": 0.07,
+       "diem": 0.07
+      }
+     },
+     "2K": {
+      "high": {
+       "usd": 0.15,
+       "diem": 0.15
+      },
+      "low": {
+       "usd": 0.08,
+       "diem": 0.08
+      },
+      "medium": {
+       "usd": 0.13,
+       "diem": 0.13
+      }
+     },
+     "4K": {
+      "high": {
+       "usd": 0.24,
+       "diem": 0.24
+      },
+      "low": {
+       "usd": 0.12,
+       "diem": 0.12
+      },
+      "medium": {
+       "usd": 0.2,
+       "diem": 0.2
+      }
+     }
+    },
+    "upscale": {
+     "2x": {
+      "usd": 0.02,
+      "diem": 0.02
+     },
+     "4x": {
+      "usd": 0.08,
+      "diem": 0.08
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
   "gpt-image-2": {
    "id": "gpt-image-2",
    "name": "GPT Image 2",
@@ -672,18 +1179,21 @@
     ],
     "aspectRatios": [
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "9:21"
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -782,8 +1292,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -830,8 +1340,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -878,8 +1388,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -936,8 +1446,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -1000,14 +1510,26 @@
    "style_references": false,
    "deprecation": null
   },
-  "imagineart-1.5-pro": {
-   "id": "imagineart-1.5-pro",
-   "name": "ImagineArt 1.5 Pro",
+  "ideogram-v4-6": {
+   "id": "ideogram-v4-6",
+   "name": "Ideogram V4.6",
    "privacy": "anonymized",
    "uncensored": false,
    "offline": false,
    "constraints": {
     "promptCharacterLimit": 10000,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K",
+     "4K"
+    ],
+    "defaultQuality": "high",
+    "qualities": [
+     "low",
+     "medium",
+     "high"
+    ],
     "aspectRatios": [
      "1:1",
      "3:2",
@@ -1019,15 +1541,69 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
    "pricing": {
-    "generation": {
-     "usd": 0.06,
-     "diem": 0.06
+    "resolutions": {
+     "1K": {
+      "usd": 0.13,
+      "diem": 0.13
+     },
+     "2K": {
+      "usd": 0.13,
+      "diem": 0.13
+     },
+     "4K": {
+      "usd": 0.25,
+      "diem": 0.25
+     }
+    },
+    "quality": {
+     "1K": {
+      "high": {
+       "usd": 0.13,
+       "diem": 0.13
+      },
+      "low": {
+       "usd": 0.04,
+       "diem": 0.04
+      },
+      "medium": {
+       "usd": 0.08,
+       "diem": 0.08
+      }
+     },
+     "2K": {
+      "high": {
+       "usd": 0.13,
+       "diem": 0.13
+      },
+      "low": {
+       "usd": 0.04,
+       "diem": 0.04
+      },
+      "medium": {
+       "usd": 0.08,
+       "diem": 0.08
+      }
+     },
+     "4K": {
+      "high": {
+       "usd": 0.25,
+       "diem": 0.25
+      },
+      "low": {
+       "usd": 0.08,
+       "diem": 0.08
+      },
+      "medium": {
+       "usd": 0.15,
+       "diem": 0.15
+      }
+     }
     },
     "upscale": {
      "2x": {
@@ -1064,8 +1640,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1,
     "maxStyleReferences": 3,
@@ -1111,8 +1687,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1,
     "maxStyleReferences": 3,
@@ -1158,8 +1734,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1,
     "maxStyleReferences": 3,
@@ -1205,8 +1781,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1,
     "maxStyleReferences": 3,
@@ -1237,6 +1813,73 @@
    "style_references": true,
    "deprecation": null
   },
+  "minimax-h3-image": {
+   "id": "minimax-h3-image",
+   "name": "MiniMax H3 Image",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "promptCharacterLimit": 10000,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K",
+     "4K"
+    ],
+    "aspectRatios": [
+     "1:1",
+     "5:4",
+     "4:3",
+     "3:2",
+     "16:9",
+     "21:9",
+     "4:5",
+     "3:4",
+     "2:3",
+     "9:16",
+     "9:21"
+    ],
+    "defaultAspectRatio": "1:1",
+    "steps": {
+     "default": 0,
+     "max": 0
+    },
+    "widthHeightDivisor": 1
+   },
+   "pricing": {
+    "resolutions": {
+     "1K": {
+      "usd": 0.04,
+      "diem": 0.04
+     },
+     "2K": {
+      "usd": 0.04,
+      "diem": 0.04
+     },
+     "4K": {
+      "usd": 0.1,
+      "diem": 0.1
+     }
+    },
+    "upscale": {
+     "2x": {
+      "usd": 0.02,
+      "diem": 0.02
+     },
+     "4x": {
+      "usd": 0.08,
+      "diem": 0.08
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
   "muse-image": {
    "id": "muse-image",
    "name": "Muse Image",
@@ -1256,8 +1899,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -1300,18 +1943,24 @@
     ],
     "aspectRatios": [
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:1",
+     "8:1",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "1:4",
+     "1:8"
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -1366,18 +2015,24 @@
     ],
     "aspectRatios": [
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:1",
+     "8:1",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "1:4",
+     "1:8"
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -1430,18 +2085,24 @@
     ],
     "aspectRatios": [
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:1",
+     "8:1",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "1:4",
+     "1:8"
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -1490,18 +2151,24 @@
     "promptCharacterLimit": 10000,
     "aspectRatios": [
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:1",
+     "8:1",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "1:4",
+     "1:8"
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -1550,8 +2217,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -1598,8 +2265,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -1646,8 +2313,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -1695,8 +2362,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -1738,17 +2405,21 @@
     ],
     "aspectRatios": [
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
-     "9:16",
-     "2:3",
+     "21:9",
+     "4:5",
      "3:4",
-     "4:3"
+     "2:3",
+     "9:16",
+     "9:21"
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -1803,8 +2474,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -1851,8 +2522,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -1901,8 +2572,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -1949,8 +2620,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -1992,16 +2663,23 @@
     ],
     "aspectRatios": [
      "1:1",
-     "16:9",
-     "9:16",
-     "3:4",
+     "4:3",
      "3:2",
-     "2:3"
+     "16:9",
+     "2:1",
+     "19.5:9",
+     "20:9",
+     "3:4",
+     "2:3",
+     "9:16",
+     "1:2",
+     "9:19.5",
+     "9:20"
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -2173,8 +2851,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -2349,8 +3027,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -2410,8 +3088,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -2471,8 +3149,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -2530,8 +3208,8 @@
     ],
     "defaultAspectRatio": "1:1",
     "steps": {
-     "default": 20,
-     "max": 50
+     "default": 0,
+     "max": 0
     },
     "widthHeightDivisor": 1
    },
@@ -2560,6 +3238,183 @@
    "sets": [],
    "traits": [],
    "source": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
+  "kling-v4-text-to-image": {
+   "id": "kling-v4-text-to-image",
+   "name": "Kling Image 4.0",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "promptCharacterLimit": 32768,
+    "defaultResolution": "2K",
+    "resolutions": [
+     "2K",
+     "4K"
+    ],
+    "aspectRatios": [
+     "1:1",
+     "16:9",
+     "9:16",
+     "4:3",
+     "3:4",
+     "3:2",
+     "2:3",
+     "21:9"
+    ],
+    "defaultAspectRatio": "1:1",
+    "steps": {
+     "default": 0,
+     "max": 0
+    },
+    "widthHeightDivisor": 1
+   },
+   "pricing": {
+    "resolutions": {
+     "2K": {
+      "usd": 0.08,
+      "diem": 0.08
+     },
+     "4K": {
+      "usd": 0.12,
+      "diem": 0.12
+     }
+    },
+    "upscale": {
+     "2x": {
+      "usd": 0.02,
+      "diem": 0.02
+     },
+     "4x": {
+      "usd": 0.08,
+      "diem": 0.08
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
+  "mai-image-2-7": {
+   "id": "mai-image-2-7",
+   "name": "MAI Image 2.7",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "promptCharacterLimit": 32000,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K"
+    ],
+    "supportsTransparentBackground": true,
+    "aspectRatios": [
+     "1:1",
+     "16:9",
+     "9:16",
+     "4:3",
+     "3:4",
+     "3:2",
+     "2:3"
+    ],
+    "defaultAspectRatio": "1:1",
+    "steps": {
+     "default": 0,
+     "max": 0
+    },
+    "widthHeightDivisor": 1
+   },
+   "pricing": {
+    "resolutions": {
+     "1K": {
+      "usd": 0.05,
+      "diem": 0.05
+     },
+     "2K": {
+      "usd": 0.17,
+      "diem": 0.17
+     }
+    },
+    "upscale": {
+     "2x": {
+      "usd": 0.02,
+      "diem": 0.02
+     },
+     "4x": {
+      "usd": 0.08,
+      "diem": 0.08
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
+  "mai-image-2-7-flash": {
+   "id": "mai-image-2-7-flash",
+   "name": "MAI Image 2.7 Flash",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "promptCharacterLimit": 32000,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K"
+    ],
+    "supportsTransparentBackground": true,
+    "aspectRatios": [
+     "1:1",
+     "16:9",
+     "9:16",
+     "4:3",
+     "3:4",
+     "3:2",
+     "2:3"
+    ],
+    "defaultAspectRatio": "1:1",
+    "steps": {
+     "default": 0,
+     "max": 0
+    },
+    "widthHeightDivisor": 1
+   },
+   "pricing": {
+    "resolutions": {
+     "1K": {
+      "usd": 0.02,
+      "diem": 0.02
+     },
+     "2K": {
+      "usd": 0.05,
+      "diem": 0.05
+     }
+    },
+    "upscale": {
+     "2x": {
+      "usd": 0.02,
+      "diem": 0.02
+     },
+     "4x": {
+      "usd": 0.08,
+      "diem": 0.08
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
    "web_search": false,
    "style_references": false,
    "deprecation": null
@@ -2625,7 +3480,10 @@
    "offline": false,
    "constraints": {
     "model_type": "image-to-video",
-    "aspect_ratios": [],
+    "aspect_ratios": [
+     "16:9",
+     "9:16"
+    ],
     "resolutions": [
      "360p",
      "720p",
@@ -2661,7 +3519,8 @@
    "quote": {
     "usd": 0.47,
     "duration": "4s",
-    "resolution": "720p"
+    "resolution": "720p",
+    "aspect_ratio": "16:9"
    }
   },
   "gemini-omni-flash-1-1-reference-to-video": {
@@ -2754,133 +3613,6 @@
    "style_references": false,
    "deprecation": null,
    "quote": null
-  },
-  "seedance-1-5-pro-text-to-video-basic": {
-   "id": "seedance-1-5-pro-text-to-video-basic",
-   "name": "Seedance 1.5 Pro",
-   "privacy": "anonymized",
-   "uncensored": true,
-   "offline": false,
-   "constraints": {
-    "model_type": "text-to-video",
-    "aspect_ratios": [
-     "21:9",
-     "16:9",
-     "4:3",
-     "1:1",
-     "3:4",
-     "9:16"
-    ],
-    "resolutions": [
-     "1080p",
-     "720p",
-     "480p"
-    ],
-    "durations": [
-     "4s",
-     "5s",
-     "6s",
-     "7s",
-     "8s",
-     "9s",
-     "10s",
-     "11s",
-     "12s"
-    ],
-    "audio": true,
-    "audio_configurable": true,
-    "audio_input": false,
-    "per_reference_audio": false,
-    "video_input": false,
-    "prompt_character_limit": 3500
-   },
-   "pricing": {},
-   "sets": [
-    "uncensored",
-    "high_resolution",
-    "audio",
-    "long_duration",
-    "cinematic",
-    "photorealistic"
-   ],
-   "traits": [],
-   "source": "",
-   "web_search": false,
-   "style_references": false,
-   "deprecation": {
-    "autoRemap": false,
-    "date": "2026-11-10T00:00:00.000Z",
-    "removesAt": "2026-11-10T00:00:00.000Z",
-    "replacementModelId": "seedance-2-0-mini-text-to-video-basic"
-   },
-   "quote": {
-    "usd": 0.16,
-    "duration": "5s",
-    "resolution": "720p",
-    "aspect_ratio": "16:9",
-    "audio": false
-   }
-  },
-  "seedance-1-5-pro-image-to-video-basic": {
-   "id": "seedance-1-5-pro-image-to-video-basic",
-   "name": "Seedance 1.5 Pro",
-   "privacy": "anonymized",
-   "uncensored": true,
-   "offline": false,
-   "constraints": {
-    "model_type": "image-to-video",
-    "aspect_ratios": [],
-    "resolutions": [
-     "1080p",
-     "720p",
-     "480p"
-    ],
-    "durations": [
-     "4s",
-     "5s",
-     "6s",
-     "7s",
-     "8s",
-     "9s",
-     "10s",
-     "11s",
-     "12s"
-    ],
-    "audio": true,
-    "audio_configurable": true,
-    "audio_input": false,
-    "per_reference_audio": false,
-    "video_input": false,
-    "prompt_character_limit": 3500,
-    "reference_image_min_short_side_pixels": 300,
-    "reference_image_min_aspect_ratio": 0.4,
-    "reference_image_max_aspect_ratio": 2.5
-   },
-   "pricing": {},
-   "sets": [
-    "uncensored",
-    "high_resolution",
-    "audio",
-    "long_duration",
-    "cinematic",
-    "photorealistic"
-   ],
-   "traits": [],
-   "source": "",
-   "web_search": false,
-   "style_references": false,
-   "deprecation": {
-    "autoRemap": false,
-    "date": "2026-11-10T00:00:00.000Z",
-    "removesAt": "2026-11-10T00:00:00.000Z",
-    "replacementModelId": "seedance-2-0-mini-image-to-video-basic"
-   },
-   "quote": {
-    "usd": 0.21,
-    "duration": "5s",
-    "resolution": "720p",
-    "audio": false
-   }
   },
   "seedance-2-0-text-to-video-basic": {
    "id": "seedance-2-0-text-to-video-basic",
@@ -3454,6 +4186,7 @@
      "9:16"
     ],
     "resolutions": [
+     "4k",
      "1080p",
      "720p",
      "480p"
@@ -3497,6 +4230,7 @@
    "pricing": {},
    "sets": [
     "high_resolution",
+    "ultra_high_resolution",
     "audio",
     "long_duration",
     "cinematic",
@@ -3508,7 +4242,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 1.44,
+    "usd": 0.94,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9",
@@ -3525,6 +4259,7 @@
     "model_type": "image-to-video",
     "aspect_ratios": [],
     "resolutions": [
+     "4k",
      "1080p",
      "720p",
      "480p"
@@ -3571,6 +4306,7 @@
    "pricing": {},
    "sets": [
     "high_resolution",
+    "ultra_high_resolution",
     "audio",
     "long_duration",
     "cinematic",
@@ -3582,7 +4318,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 1.44,
+    "usd": 0.94,
     "duration": "5s",
     "resolution": "720p",
     "audio": false
@@ -3605,6 +4341,7 @@
      "9:16"
     ],
     "resolutions": [
+     "4k",
      "1080p",
      "720p",
      "480p"
@@ -3651,6 +4388,7 @@
    "pricing": {},
    "sets": [
     "high_resolution",
+    "ultra_high_resolution",
     "audio",
     "long_duration",
     "cinematic",
@@ -3662,23 +4400,66 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 1.44,
+    "usd": 0.94,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9",
     "audio": false
    }
   },
-  "seedance-2-5-us-text-to-video-private": {
-   "id": "seedance-2-5-us-text-to-video-private",
-   "name": "Seedance 2.5 US",
-   "privacy": "private",
+  "seedance-2-5-edit-video-basic": {
+   "id": "seedance-2-5-edit-video-basic",
+   "name": "Seedance 2.5 Edit",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "video",
+    "aspect_ratios": [],
+    "resolutions": [
+     "4k",
+     "1080p",
+     "720p",
+     "480p"
+    ],
+    "durations": [
+     "Auto"
+    ],
+    "audio": true,
+    "audio_configurable": true,
+    "audio_input": true,
+    "per_reference_audio": false,
+    "video_input": false,
+    "prompt_character_limit": 15000,
+    "reference_image_min_short_side_pixels": 300,
+    "reference_image_min_aspect_ratio": 0.4,
+    "reference_image_max_aspect_ratio": 2.5
+   },
+   "pricing": {},
+   "sets": [
+    "high_resolution",
+    "ultra_high_resolution",
+    "audio",
+    "long_duration",
+    "cinematic",
+    "photorealistic"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": null
+  },
+  "seedance-2-5-flash-text-to-video-basic": {
+   "id": "seedance-2-5-flash-text-to-video-basic",
+   "name": "Seedance 2.5 Flash",
+   "privacy": "anonymized",
    "uncensored": false,
    "offline": false,
    "constraints": {
     "model_type": "text-to-video",
     "aspect_ratios": [
-     "auto",
      "21:9",
      "16:9",
      "4:3",
@@ -3687,9 +4468,8 @@
      "9:16"
     ],
     "resolutions": [
-     "480p",
      "720p",
-     "1080p"
+     "480p"
     ],
     "durations": [
      "4s",
@@ -3730,7 +4510,6 @@
    "pricing": {},
    "sets": [
     "audio",
-    "high_resolution",
     "long_duration",
     "cinematic",
     "photorealistic"
@@ -3739,33 +4518,27 @@
    "source": "",
    "web_search": false,
    "style_references": false,
-   "deprecation": {
-    "autoRemap": false,
-    "date": "2026-10-28T00:00:00.000Z",
-    "removesAt": "2026-10-28T00:00:00.000Z",
-    "replacementModelId": "seedance-2-5-text-to-video-basic"
-   },
+   "deprecation": null,
    "quote": {
-    "usd": 3.12,
+    "usd": 0.61,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9",
     "audio": false
    }
   },
-  "seedance-2-5-us-image-to-video-private": {
-   "id": "seedance-2-5-us-image-to-video-private",
-   "name": "Seedance 2.5 US",
-   "privacy": "private",
+  "seedance-2-5-flash-image-to-video-basic": {
+   "id": "seedance-2-5-flash-image-to-video-basic",
+   "name": "Seedance 2.5 Flash",
+   "privacy": "anonymized",
    "uncensored": false,
    "offline": false,
    "constraints": {
     "model_type": "image-to-video",
     "aspect_ratios": [],
     "resolutions": [
-     "480p",
      "720p",
-     "1080p"
+     "480p"
     ],
     "durations": [
      "4s",
@@ -3809,7 +4582,6 @@
    "pricing": {},
    "sets": [
     "audio",
-    "high_resolution",
     "long_duration",
     "cinematic",
     "photorealistic"
@@ -3818,29 +4590,23 @@
    "source": "",
    "web_search": false,
    "style_references": false,
-   "deprecation": {
-    "autoRemap": false,
-    "date": "2026-10-28T00:00:00.000Z",
-    "removesAt": "2026-10-28T00:00:00.000Z",
-    "replacementModelId": "seedance-2-5-image-to-video-basic"
-   },
+   "deprecation": null,
    "quote": {
-    "usd": 3.12,
+    "usd": 0.61,
     "duration": "5s",
     "resolution": "720p",
     "audio": false
    }
   },
-  "seedance-2-5-us-reference-to-video-private": {
-   "id": "seedance-2-5-us-reference-to-video-private",
-   "name": "Seedance 2.5 US R2V",
-   "privacy": "private",
+  "seedance-2-5-flash-reference-to-video-basic": {
+   "id": "seedance-2-5-flash-reference-to-video-basic",
+   "name": "Seedance 2.5 Flash R2V",
+   "privacy": "anonymized",
    "uncensored": false,
    "offline": false,
    "constraints": {
     "model_type": "image-to-video",
     "aspect_ratios": [
-     "auto",
      "21:9",
      "16:9",
      "4:3",
@@ -3849,9 +4615,8 @@
      "9:16"
     ],
     "resolutions": [
-     "480p",
      "720p",
-     "1080p"
+     "480p"
     ],
     "durations": [
      "4s",
@@ -3895,7 +4660,6 @@
    "pricing": {},
    "sets": [
     "audio",
-    "high_resolution",
     "long_duration",
     "cinematic",
     "photorealistic"
@@ -3904,19 +4668,54 @@
    "source": "",
    "web_search": false,
    "style_references": false,
-   "deprecation": {
-    "autoRemap": false,
-    "date": "2026-10-28T00:00:00.000Z",
-    "removesAt": "2026-10-28T00:00:00.000Z",
-    "replacementModelId": "seedance-2-5-reference-to-video-basic"
-   },
+   "deprecation": null,
    "quote": {
-    "usd": 3.05,
+    "usd": 0.61,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9",
     "audio": false
    }
+  },
+  "seedance-2-5-flash-edit-video-basic": {
+   "id": "seedance-2-5-flash-edit-video-basic",
+   "name": "Seedance 2.5 Flash Edit",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "video",
+    "aspect_ratios": [],
+    "resolutions": [
+     "720p",
+     "480p"
+    ],
+    "durations": [
+     "Auto"
+    ],
+    "audio": true,
+    "audio_configurable": true,
+    "audio_input": true,
+    "per_reference_audio": false,
+    "video_input": false,
+    "prompt_character_limit": 15000,
+    "reference_image_min_short_side_pixels": 300,
+    "reference_image_min_aspect_ratio": 0.4,
+    "reference_image_max_aspect_ratio": 2.5
+   },
+   "pricing": {},
+   "sets": [
+    "audio",
+    "long_duration",
+    "cinematic",
+    "photorealistic"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": null
   },
   "wan-3-0-text-to-video": {
    "id": "wan-3-0-text-to-video",
@@ -3967,7 +4766,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.65,
+    "usd": 0.42,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9",
@@ -4025,7 +4824,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.65,
+    "usd": 0.42,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9",
@@ -4083,7 +4882,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.65,
+    "usd": 0.42,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9",
@@ -4139,7 +4938,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.91,
+    "usd": 0.59,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9",
@@ -4197,7 +4996,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.91,
+    "usd": 0.59,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9",
@@ -4255,7 +5054,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.91,
+    "usd": 0.59,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9",
@@ -4311,7 +5110,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 1.18,
+    "usd": 1.69,
     "duration": "5s",
     "resolution": "1080p",
     "aspect_ratio": "16:9",
@@ -4369,7 +5168,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 1.18,
+    "usd": 1.69,
     "duration": "5s",
     "resolution": "1080p",
     "aspect_ratio": "16:9",
@@ -4427,7 +5226,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 1.18,
+    "usd": 1.69,
     "duration": "5s",
     "resolution": "1080p",
     "aspect_ratio": "16:9",
@@ -4483,7 +5282,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 1.66,
+    "usd": 2.37,
     "duration": "5s",
     "resolution": "1080p",
     "aspect_ratio": "16:9",
@@ -4541,7 +5340,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 1.66,
+    "usd": 2.37,
     "duration": "5s",
     "resolution": "1080p",
     "aspect_ratio": "16:9",
@@ -4599,7 +5398,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 1.66,
+    "usd": 2.37,
     "duration": "5s",
     "resolution": "1080p",
     "aspect_ratio": "16:9",
@@ -4650,7 +5449,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.55,
+    "usd": 0.36,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9"
@@ -4678,7 +5477,8 @@
     "audio_configurable": false,
     "audio_input": true,
     "per_reference_audio": false,
-    "video_input": false
+    "video_input": false,
+    "reference_image_min_short_side_pixels": 240
    },
    "pricing": {},
    "sets": [
@@ -4695,7 +5495,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.55,
+    "usd": 0.36,
     "duration": "5s",
     "resolution": "720p"
    }
@@ -4721,7 +5521,8 @@
     "audio_configurable": false,
     "audio_input": false,
     "per_reference_audio": true,
-    "video_input": false
+    "video_input": false,
+    "reference_image_min_short_side_pixels": 240
    },
    "pricing": {},
    "sets": [
@@ -4737,7 +5538,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.55,
+    "usd": 0.36,
     "duration": "5s",
     "resolution": "720p"
    }
@@ -4762,7 +5563,8 @@
     "audio_configurable": false,
     "audio_input": false,
     "per_reference_audio": false,
-    "video_input": true
+    "video_input": true,
+    "reference_image_min_short_side_pixels": 240
    },
    "pricing": {},
    "sets": [
@@ -4817,7 +5619,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.64,
+    "usd": 0.46,
     "duration": "5s",
     "resolution": "720p"
    }
@@ -4865,7 +5667,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.64,
+    "usd": 0.46,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9"
@@ -5775,7 +6577,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.81,
+    "usd": 0.52,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9"
@@ -5833,7 +6635,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.82,
+    "usd": 0.53,
     "duration": "5s",
     "resolution": "720p"
    }
@@ -5896,7 +6698,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.82,
+    "usd": 0.53,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9"
@@ -6700,7 +7502,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.48,
+    "usd": 0.31,
     "duration": "5s",
     "resolution": "768P",
     "aspect_ratio": "16:9"
@@ -8069,6 +8871,526 @@
     "duration": "5s"
    }
   },
+  "kling-v4-text-to-video": {
+   "id": "kling-v4-text-to-video",
+   "name": "Kling 4.0",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "text-to-video",
+    "aspect_ratios": [
+     "16:9",
+     "9:16",
+     "1:1",
+     "21:9"
+    ],
+    "resolutions": [
+     "720p",
+     "1080p",
+     "4k"
+    ],
+    "supportsHdr": true,
+    "hdrResolutions": [
+     "1080p",
+     "4k"
+    ],
+    "durations": [
+     "3s",
+     "4s",
+     "5s",
+     "6s",
+     "7s",
+     "8s",
+     "9s",
+     "10s",
+     "11s",
+     "12s",
+     "13s",
+     "14s",
+     "15s",
+     "16s",
+     "17s",
+     "18s",
+     "19s",
+     "20s",
+     "21s",
+     "22s",
+     "23s",
+     "24s",
+     "25s",
+     "26s",
+     "27s",
+     "28s",
+     "29s",
+     "30s"
+    ],
+    "audio": true,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": false,
+    "prompt_character_limit": 26000
+   },
+   "pricing": {},
+   "sets": [
+    "audio",
+    "high_resolution",
+    "ultra_high_resolution",
+    "long_duration",
+    "cinematic",
+    "photorealistic"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": {
+    "usd": 0.98,
+    "duration": "5s",
+    "resolution": "720p",
+    "aspect_ratio": "16:9"
+   }
+  },
+  "kling-v4-image-to-video": {
+   "id": "kling-v4-image-to-video",
+   "name": "Kling 4.0",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "image-to-video",
+    "aspect_ratios": [],
+    "resolutions": [
+     "720p",
+     "1080p",
+     "4k"
+    ],
+    "supportsHdr": true,
+    "hdrResolutions": [
+     "1080p",
+     "4k"
+    ],
+    "durations": [
+     "3s",
+     "4s",
+     "5s",
+     "6s",
+     "7s",
+     "8s",
+     "9s",
+     "10s",
+     "11s",
+     "12s",
+     "13s",
+     "14s",
+     "15s",
+     "16s",
+     "17s",
+     "18s",
+     "19s",
+     "20s",
+     "21s",
+     "22s",
+     "23s",
+     "24s",
+     "25s",
+     "26s",
+     "27s",
+     "28s",
+     "29s",
+     "30s"
+    ],
+    "audio": true,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": false,
+    "prompt_character_limit": 26000,
+    "reference_image_min_short_side_pixels": 300,
+    "reference_image_min_aspect_ratio": 0.4,
+    "reference_image_max_aspect_ratio": 2.5
+   },
+   "pricing": {},
+   "sets": [
+    "audio",
+    "high_resolution",
+    "ultra_high_resolution",
+    "long_duration",
+    "cinematic",
+    "photorealistic"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": {
+    "usd": 0.98,
+    "duration": "5s",
+    "resolution": "720p"
+   }
+  },
+  "kling-v4-reference-to-video": {
+   "id": "kling-v4-reference-to-video",
+   "name": "Kling 4.0 R2V",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "image-to-video",
+    "aspect_ratios": [
+     "auto",
+     "16:9",
+     "9:16",
+     "1:1",
+     "21:9"
+    ],
+    "resolutions": [
+     "720p",
+     "1080p",
+     "4k"
+    ],
+    "supportsHdr": true,
+    "hdrResolutions": [
+     "1080p",
+     "4k"
+    ],
+    "durations": [
+     "3s",
+     "4s",
+     "5s",
+     "6s",
+     "7s",
+     "8s",
+     "9s",
+     "10s",
+     "11s",
+     "12s",
+     "13s",
+     "14s",
+     "15s",
+     "16s",
+     "17s",
+     "18s",
+     "19s",
+     "20s",
+     "21s",
+     "22s",
+     "23s",
+     "24s",
+     "25s",
+     "26s",
+     "27s",
+     "28s",
+     "29s",
+     "30s"
+    ],
+    "audio": true,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": false,
+    "prompt_character_limit": 26000,
+    "reference_image_min_short_side_pixels": 300,
+    "reference_image_min_aspect_ratio": 0.4,
+    "reference_image_max_aspect_ratio": 2.5
+   },
+   "pricing": {},
+   "sets": [
+    "audio",
+    "high_resolution",
+    "ultra_high_resolution",
+    "long_duration",
+    "cinematic",
+    "photorealistic"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": {
+    "usd": 0.98,
+    "duration": "5s",
+    "resolution": "720p",
+    "aspect_ratio": "16:9"
+   }
+  },
+  "kling-v4-video-to-video": {
+   "id": "kling-v4-video-to-video",
+   "name": "Kling 4.0 Edit",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "video",
+    "aspect_ratios": [],
+    "resolutions": [
+     "720p",
+     "1080p",
+     "4k"
+    ],
+    "supportsHdr": true,
+    "hdrResolutions": [
+     "1080p",
+     "4k"
+    ],
+    "durations": [
+     "Auto"
+    ],
+    "audio": true,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": true,
+    "prompt_character_limit": 26000,
+    "reference_image_min_short_side_pixels": 300
+   },
+   "pricing": {},
+   "sets": [
+    "audio",
+    "high_resolution",
+    "ultra_high_resolution",
+    "long_duration",
+    "cinematic",
+    "photorealistic"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": null
+  },
+  "kling-v4-flash-text-to-video": {
+   "id": "kling-v4-flash-text-to-video",
+   "name": "Kling 4.0 Flash",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "text-to-video",
+    "aspect_ratios": [
+     "16:9",
+     "9:16",
+     "1:1",
+     "21:9"
+    ],
+    "resolutions": [
+     "720p"
+    ],
+    "durations": [
+     "3s",
+     "4s",
+     "5s",
+     "6s",
+     "7s",
+     "8s",
+     "9s",
+     "10s",
+     "11s",
+     "12s",
+     "13s",
+     "14s",
+     "15s",
+     "16s",
+     "17s",
+     "18s",
+     "19s",
+     "20s"
+    ],
+    "audio": true,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": false,
+    "prompt_character_limit": 26000
+   },
+   "pricing": {},
+   "sets": [
+    "audio",
+    "long_duration",
+    "cinematic",
+    "photorealistic"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": {
+    "usd": 0.59,
+    "duration": "5s",
+    "resolution": "720p",
+    "aspect_ratio": "16:9"
+   }
+  },
+  "kling-v4-flash-image-to-video": {
+   "id": "kling-v4-flash-image-to-video",
+   "name": "Kling 4.0 Flash",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "image-to-video",
+    "aspect_ratios": [],
+    "resolutions": [
+     "720p"
+    ],
+    "durations": [
+     "3s",
+     "4s",
+     "5s",
+     "6s",
+     "7s",
+     "8s",
+     "9s",
+     "10s",
+     "11s",
+     "12s",
+     "13s",
+     "14s",
+     "15s",
+     "16s",
+     "17s",
+     "18s",
+     "19s",
+     "20s"
+    ],
+    "audio": true,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": false,
+    "prompt_character_limit": 26000,
+    "reference_image_min_short_side_pixels": 300,
+    "reference_image_min_aspect_ratio": 0.4,
+    "reference_image_max_aspect_ratio": 2.5
+   },
+   "pricing": {},
+   "sets": [
+    "audio",
+    "long_duration",
+    "cinematic",
+    "photorealistic"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": {
+    "usd": 0.59,
+    "duration": "5s",
+    "resolution": "720p"
+   }
+  },
+  "kling-v4-flash-reference-to-video": {
+   "id": "kling-v4-flash-reference-to-video",
+   "name": "Kling 4.0 Flash R2V",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "image-to-video",
+    "aspect_ratios": [
+     "auto",
+     "16:9",
+     "9:16",
+     "1:1",
+     "21:9"
+    ],
+    "resolutions": [
+     "720p"
+    ],
+    "durations": [
+     "3s",
+     "4s",
+     "5s",
+     "6s",
+     "7s",
+     "8s",
+     "9s",
+     "10s",
+     "11s",
+     "12s",
+     "13s",
+     "14s",
+     "15s",
+     "16s",
+     "17s",
+     "18s",
+     "19s",
+     "20s"
+    ],
+    "audio": true,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": false,
+    "prompt_character_limit": 26000,
+    "reference_image_min_short_side_pixels": 300,
+    "reference_image_min_aspect_ratio": 0.4,
+    "reference_image_max_aspect_ratio": 2.5
+   },
+   "pricing": {},
+   "sets": [
+    "audio",
+    "long_duration",
+    "cinematic",
+    "photorealistic"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": {
+    "usd": 0.59,
+    "duration": "5s",
+    "resolution": "720p",
+    "aspect_ratio": "16:9"
+   }
+  },
+  "kling-v4-flash-video-to-video": {
+   "id": "kling-v4-flash-video-to-video",
+   "name": "Kling 4.0 Flash Edit",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "video",
+    "aspect_ratios": [],
+    "resolutions": [
+     "720p"
+    ],
+    "durations": [
+     "Auto"
+    ],
+    "audio": true,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": true,
+    "prompt_character_limit": 26000,
+    "reference_image_min_short_side_pixels": 300
+   },
+   "pricing": {},
+   "sets": [
+    "audio",
+    "long_duration",
+    "cinematic",
+    "photorealistic"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": null
+  },
   "longcat-distilled-image-to-video": {
    "id": "longcat-distilled-image-to-video",
    "name": "Longcat Distilled",
@@ -8839,7 +10161,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.32,
+    "usd": 0.83,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9"
@@ -8905,7 +10227,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.32,
+    "usd": 0.83,
     "duration": "5s",
     "resolution": "720p",
     "aspect_ratio": "16:9"
@@ -9563,6 +10885,611 @@
    "deprecation": null,
    "quote": null
   },
+  "topaz-video-precision": {
+   "id": "topaz-video-precision",
+   "name": "Topaz Video Precision",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "video",
+    "aspect_ratios": [],
+    "resolutions": [
+     "2x",
+     "4x"
+    ],
+    "durations": [
+     "Auto"
+    ],
+    "audio": false,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": true,
+    "topaz": {
+     "models": [
+      {
+       "display": "Proteus",
+       "value": "Proteus"
+      },
+      {
+       "display": "Proteus Natural",
+       "value": "Proteus Natural"
+      },
+      {
+       "display": "Iris",
+       "value": "Iris"
+      },
+      {
+       "display": "Iris Low Quality",
+       "value": "Iris Low Quality"
+      },
+      {
+       "display": "Dione DV",
+       "value": "Dione DV"
+      },
+      {
+       "display": "Dione TV",
+       "value": "Dione TV"
+      },
+      {
+       "display": "Dione Robust",
+       "value": "Dione Robust"
+      },
+      {
+       "display": "Dione Dehalo",
+       "value": "Dione Dehalo"
+      },
+      {
+       "display": "Dione Robust Dehalo",
+       "value": "Dione Robust Dehalo"
+      },
+      {
+       "display": "Artemis High Quality",
+       "value": "Artemis High Quality"
+      },
+      {
+       "display": "Artemis Medium Quality",
+       "value": "Artemis Medium Quality"
+      },
+      {
+       "display": "Artemis Low Quality",
+       "value": "Artemis Low Quality"
+      },
+      {
+       "display": "Artemis Strong Halo",
+       "value": "Artemis Strong Halo"
+      },
+      {
+       "display": "Artemis Medium Halo",
+       "value": "Artemis Medium Halo"
+      },
+      {
+       "display": "Artemis Aliasing & Moire",
+       "value": "Artemis Aliasing & Moire"
+      },
+      {
+       "display": "Gaia HQ",
+       "value": "Gaia HQ"
+      },
+      {
+       "display": "Gaia CG",
+       "value": "Gaia CG"
+      },
+      {
+       "display": "Gaia 2",
+       "value": "Gaia 2"
+      },
+      {
+       "display": "Rhea",
+       "value": "Rhea"
+      },
+      {
+       "display": "Theia Fine Tune Detail",
+       "value": "Theia Fine Tune Detail"
+      },
+      {
+       "display": "Theia Fine Tune Fidelity",
+       "value": "Theia Fine Tune Fidelity"
+      }
+     ],
+     "sliders": [
+      {
+       "default": 0.5,
+       "max": 1,
+       "min": 0,
+       "param": "compression"
+      },
+      {
+       "default": 0.5,
+       "max": 1,
+       "min": 0,
+       "param": "noise"
+      },
+      {
+       "default": 0.5,
+       "max": 1,
+       "min": 0,
+       "param": "halo"
+      },
+      {
+       "default": 0,
+       "max": 0.1,
+       "min": 0,
+       "param": "grain"
+      },
+      {
+       "default": 0.5,
+       "max": 1,
+       "min": 0,
+       "param": "recover_detail"
+      }
+     ],
+     "selects": [
+      {
+       "default": "",
+       "options": [
+        "",
+        "30",
+        "60"
+       ],
+       "param": "target_fps"
+      }
+     ],
+     "h264_output": true
+    }
+   },
+   "pricing": {},
+   "sets": [
+    "high_resolution",
+    "ultra_high_resolution"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": null
+  },
+  "topaz-video-starlight": {
+   "id": "topaz-video-starlight",
+   "name": "Topaz Video Starlight",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "video",
+    "aspect_ratios": [],
+    "resolutions": [
+     "2x",
+     "4x"
+    ],
+    "durations": [
+     "Auto"
+    ],
+    "audio": false,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": true,
+    "topaz": {
+     "models": [
+      {
+       "display": "Precise 2.6",
+       "value": "Starlight Precise 2.6"
+      },
+      {
+       "display": "HQ",
+       "value": "Starlight HQ"
+      },
+      {
+       "display": "Mini",
+       "value": "Starlight Mini"
+      },
+      {
+       "display": "Sharp",
+       "value": "Starlight Sharp"
+      }
+     ],
+     "sliders": [
+      {
+       "default": 3,
+       "max": 5,
+       "min": 1,
+       "param": "softness",
+       "only_for_models": [
+        "Starlight Precise 2.6"
+       ]
+      }
+     ],
+     "selects": [
+      {
+       "default": "",
+       "options": [
+        "",
+        "30",
+        "60"
+       ],
+       "param": "target_fps"
+      }
+     ],
+     "h264_output": true
+    }
+   },
+   "pricing": {},
+   "sets": [
+    "high_resolution",
+    "ultra_high_resolution"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": null
+  },
+  "topaz-video-starlight-fast": {
+   "id": "topaz-video-starlight-fast",
+   "name": "Topaz Video Starlight Fast",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "video",
+    "aspect_ratios": [],
+    "resolutions": [
+     "2x",
+     "4x"
+    ],
+    "durations": [
+     "Auto"
+    ],
+    "audio": false,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": true,
+    "topaz": {
+     "selects": [
+      {
+       "default": "",
+       "options": [
+        "",
+        "30",
+        "60"
+       ],
+       "param": "target_fps"
+      }
+     ],
+     "h264_output": true
+    }
+   },
+   "pricing": {},
+   "sets": [
+    "high_resolution",
+    "ultra_high_resolution"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": null
+  },
+  "topaz-video-astra": {
+   "id": "topaz-video-astra",
+   "name": "Topaz Video Astra",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "video",
+    "aspect_ratios": [],
+    "resolutions": [
+     "2x",
+     "4x"
+    ],
+    "durations": [
+     "Auto"
+    ],
+    "audio": false,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": true,
+    "topaz": {
+     "sliders": [
+      {
+       "default": 0.5,
+       "max": 1,
+       "min": 0,
+       "param": "creativity"
+      },
+      {
+       "default": 0.5,
+       "max": 1,
+       "min": 0,
+       "param": "realism"
+      },
+      {
+       "default": 0.5,
+       "max": 1,
+       "min": 0,
+       "param": "sharp"
+      }
+     ],
+     "selects": [
+      {
+       "default": "",
+       "options": [
+        "",
+        "30",
+        "60"
+       ],
+       "param": "target_fps"
+      }
+     ],
+     "h264_output": true,
+     "prompt": true
+    }
+   },
+   "pricing": {},
+   "sets": [
+    "high_resolution",
+    "ultra_high_resolution"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": null
+  },
+  "topaz-video-hyperion": {
+   "id": "topaz-video-hyperion",
+   "name": "Topaz Video Hyperion",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "video",
+    "aspect_ratios": [],
+    "resolutions": [],
+    "durations": [
+     "Auto"
+    ],
+    "audio": false,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": true,
+    "topaz": {
+     "selects": [
+      {
+       "default": "mp4",
+       "options": [
+        "mp4",
+        "prores"
+       ],
+       "param": "output_format"
+      }
+     ]
+    }
+   },
+   "pricing": {},
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": null
+  },
+  "topaz-video-interpolate": {
+   "id": "topaz-video-interpolate",
+   "name": "Topaz Video Interpolate",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "video",
+    "aspect_ratios": [],
+    "resolutions": [],
+    "durations": [
+     "Auto"
+    ],
+    "audio": false,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": true,
+    "topaz": {
+     "models": [
+      {
+       "display": "Apollo",
+       "value": "Apollo"
+      },
+      {
+       "display": "Chronos",
+       "value": "Chronos"
+      },
+      {
+       "display": "Aion",
+       "value": "Aion"
+      }
+     ],
+     "selects": [
+      {
+       "default": "60",
+       "options": [
+        "30",
+        "60",
+        "120"
+       ],
+       "param": "target_fps"
+      },
+      {
+       "default": "1",
+       "options": [
+        "1",
+        "2",
+        "4",
+        "8"
+       ],
+       "param": "slowdown_factor"
+      }
+     ],
+     "h264_output": true
+    }
+   },
+   "pricing": {},
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": null
+  },
+  "topaz-video-denoise": {
+   "id": "topaz-video-denoise",
+   "name": "Topaz Video Denoise",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "video",
+    "aspect_ratios": [],
+    "resolutions": [
+     "1x",
+     "2x",
+     "4x"
+    ],
+    "durations": [
+     "Auto"
+    ],
+    "audio": false,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": true,
+    "topaz": {
+     "models": [
+      {
+       "display": "Nyx",
+       "value": "Nyx"
+      },
+      {
+       "display": "Nyx Fast",
+       "value": "Nyx Fast"
+      },
+      {
+       "display": "Nyx XL",
+       "value": "Nyx XL"
+      },
+      {
+       "display": "Nyx HF",
+       "value": "Nyx HF"
+      }
+     ],
+     "sliders": [
+      {
+       "default": 0.5,
+       "max": 1,
+       "min": 0,
+       "param": "noise"
+      },
+      {
+       "default": 0.5,
+       "max": 1,
+       "min": 0,
+       "param": "halo"
+      },
+      {
+       "default": 0.5,
+       "max": 1,
+       "min": 0,
+       "param": "compression"
+      }
+     ],
+     "no_upscale_models": [
+      "Nyx Fast",
+      "Nyx HF"
+     ],
+     "h264_output": true
+    }
+   },
+   "pricing": {},
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": null
+  },
+  "topaz-video-deblur": {
+   "id": "topaz-video-deblur",
+   "name": "Topaz Video Deblur",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "video",
+    "aspect_ratios": [],
+    "resolutions": [],
+    "durations": [
+     "Auto"
+    ],
+    "audio": false,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": true,
+    "topaz": {
+     "h264_output": true
+    }
+   },
+   "pricing": {},
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": null
+  },
+  "topaz-video-colorize": {
+   "id": "topaz-video-colorize",
+   "name": "Topaz Video Colorize",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "model_type": "video",
+    "aspect_ratios": [],
+    "resolutions": [],
+    "durations": [
+     "Auto"
+    ],
+    "audio": false,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": true,
+    "topaz": {
+     "h264_output": true
+    }
+   },
+   "pricing": {},
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": null
+  },
   "minimax-h3-enhanced-text-to-video": {
    "id": "minimax-h3-enhanced-text-to-video",
    "name": "MiniMax H3 Enhanced",
@@ -9616,7 +11543,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.5,
+    "usd": 0.33,
     "duration": "5s",
     "resolution": "768P",
     "aspect_ratio": "16:9"
@@ -9678,7 +11605,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.5,
+    "usd": 0.33,
     "duration": "5s",
     "resolution": "768P",
     "aspect_ratio": "16:9"
@@ -9737,7 +11664,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.5,
+    "usd": 0.33,
     "duration": "5s",
     "resolution": "768P",
     "aspect_ratio": "16:9"
@@ -9792,7 +11719,7 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.5,
+    "usd": 0.33,
     "duration": "5s",
     "resolution": "768P"
    }
@@ -9853,7 +11780,353 @@
    "style_references": false,
    "deprecation": null,
    "quote": {
-    "usd": 0.5,
+    "usd": 0.33,
+    "duration": "5s",
+    "resolution": "768P",
+    "aspect_ratio": "16:9"
+   }
+  },
+  "minimax-h3-hyper-text-to-video": {
+   "id": "minimax-h3-hyper-text-to-video",
+   "name": "MiniMax H3 Hyper",
+   "privacy": "anonymized",
+   "uncensored": true,
+   "offline": false,
+   "constraints": {
+    "model_type": "text-to-video",
+    "aspect_ratios": [
+     "16:9",
+     "21:9",
+     "4:3",
+     "1:1",
+     "3:4",
+     "9:16"
+    ],
+    "resolutions": [
+     "768P"
+    ],
+    "durations": [
+     "4s",
+     "5s",
+     "6s",
+     "7s",
+     "8s",
+     "9s",
+     "10s",
+     "11s",
+     "12s",
+     "13s",
+     "14s",
+     "15s"
+    ],
+    "audio": true,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": false,
+    "prompt_character_limit": 7000
+   },
+   "pricing": {},
+   "sets": [
+    "uncensored",
+    "audio",
+    "long_duration"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": {
+    "usd": 0.13,
+    "duration": "5s",
+    "resolution": "768P",
+    "aspect_ratio": "16:9"
+   }
+  },
+  "minimax-h3-hyper-image-to-video": {
+   "id": "minimax-h3-hyper-image-to-video",
+   "name": "MiniMax H3 Hyper",
+   "privacy": "anonymized",
+   "uncensored": true,
+   "offline": false,
+   "constraints": {
+    "model_type": "image-to-video",
+    "aspect_ratios": [],
+    "resolutions": [
+     "768P"
+    ],
+    "durations": [
+     "4s",
+     "5s",
+     "6s",
+     "7s",
+     "8s",
+     "9s",
+     "10s",
+     "11s",
+     "12s",
+     "13s",
+     "14s",
+     "15s"
+    ],
+    "audio": true,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": false,
+    "prompt_character_limit": 7000,
+    "reference_image_min_short_side_pixels": 256,
+    "reference_image_min_aspect_ratio": 0.4,
+    "reference_image_max_aspect_ratio": 2.5
+   },
+   "pricing": {},
+   "sets": [
+    "uncensored",
+    "audio",
+    "long_duration"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": {
+    "usd": 0.15,
+    "duration": "5s",
+    "resolution": "768P"
+   }
+  },
+  "minimax-h3-hyper-reference-to-video": {
+   "id": "minimax-h3-hyper-reference-to-video",
+   "name": "MiniMax H3 Hyper R2V",
+   "privacy": "anonymized",
+   "uncensored": true,
+   "offline": false,
+   "constraints": {
+    "model_type": "image-to-video",
+    "aspect_ratios": [
+     "adaptive",
+     "16:9",
+     "4:3",
+     "1:1",
+     "3:4",
+     "9:16",
+     "21:9"
+    ],
+    "resolutions": [
+     "768P"
+    ],
+    "durations": [
+     "4s",
+     "5s",
+     "6s",
+     "7s",
+     "8s",
+     "9s",
+     "10s",
+     "11s",
+     "12s",
+     "13s",
+     "14s",
+     "15s"
+    ],
+    "audio": true,
+    "audio_configurable": false,
+    "audio_input": true,
+    "per_reference_audio": false,
+    "video_input": false,
+    "prompt_character_limit": 7000,
+    "reference_image_min_short_side_pixels": 256,
+    "reference_image_min_aspect_ratio": 0.4,
+    "reference_image_max_aspect_ratio": 2.5
+   },
+   "pricing": {},
+   "sets": [
+    "uncensored",
+    "audio",
+    "long_duration"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": {
+    "usd": 0.11,
+    "duration": "5s",
+    "resolution": "768P",
+    "aspect_ratio": "16:9"
+   }
+  },
+  "minimax-h3-chili-text-to-video": {
+   "id": "minimax-h3-chili-text-to-video",
+   "name": "MiniMax H3 Chili",
+   "privacy": "anonymized",
+   "uncensored": true,
+   "offline": false,
+   "constraints": {
+    "model_type": "text-to-video",
+    "aspect_ratios": [
+     "16:9",
+     "21:9",
+     "4:3",
+     "1:1",
+     "3:4",
+     "9:16"
+    ],
+    "resolutions": [
+     "768P"
+    ],
+    "durations": [
+     "4s",
+     "5s",
+     "6s",
+     "7s",
+     "8s",
+     "9s",
+     "10s",
+     "11s",
+     "12s",
+     "13s",
+     "14s",
+     "15s"
+    ],
+    "audio": true,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": false,
+    "prompt_character_limit": 7000
+   },
+   "pricing": {},
+   "sets": [
+    "uncensored",
+    "audio",
+    "long_duration"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": {
+    "usd": 0.15,
+    "duration": "5s",
+    "resolution": "768P",
+    "aspect_ratio": "16:9"
+   }
+  },
+  "minimax-h3-chili-image-to-video": {
+   "id": "minimax-h3-chili-image-to-video",
+   "name": "MiniMax H3 Chili",
+   "privacy": "anonymized",
+   "uncensored": true,
+   "offline": false,
+   "constraints": {
+    "model_type": "image-to-video",
+    "aspect_ratios": [],
+    "resolutions": [
+     "768P"
+    ],
+    "durations": [
+     "4s",
+     "5s",
+     "6s",
+     "7s",
+     "8s",
+     "9s",
+     "10s",
+     "11s",
+     "12s",
+     "13s",
+     "14s",
+     "15s"
+    ],
+    "audio": true,
+    "audio_configurable": false,
+    "audio_input": false,
+    "per_reference_audio": false,
+    "video_input": false,
+    "prompt_character_limit": 7000,
+    "reference_image_min_short_side_pixels": 256,
+    "reference_image_min_aspect_ratio": 0.4,
+    "reference_image_max_aspect_ratio": 2.5
+   },
+   "pricing": {},
+   "sets": [
+    "uncensored",
+    "audio",
+    "long_duration"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": {
+    "usd": 0.17,
+    "duration": "5s",
+    "resolution": "768P"
+   }
+  },
+  "minimax-h3-chili-reference-to-video": {
+   "id": "minimax-h3-chili-reference-to-video",
+   "name": "MiniMax H3 Chili R2V",
+   "privacy": "anonymized",
+   "uncensored": true,
+   "offline": false,
+   "constraints": {
+    "model_type": "image-to-video",
+    "aspect_ratios": [
+     "adaptive",
+     "16:9",
+     "4:3",
+     "1:1",
+     "3:4",
+     "9:16",
+     "21:9"
+    ],
+    "resolutions": [
+     "768P"
+    ],
+    "durations": [
+     "4s",
+     "5s",
+     "6s",
+     "7s",
+     "8s",
+     "9s",
+     "10s",
+     "11s",
+     "12s",
+     "13s",
+     "14s",
+     "15s"
+    ],
+    "audio": true,
+    "audio_configurable": false,
+    "audio_input": true,
+    "per_reference_audio": false,
+    "video_input": false,
+    "prompt_character_limit": 7000,
+    "reference_image_min_short_side_pixels": 256,
+    "reference_image_min_aspect_ratio": 0.4,
+    "reference_image_max_aspect_ratio": 2.5
+   },
+   "pricing": {},
+   "sets": [
+    "uncensored",
+    "audio",
+    "long_duration"
+   ],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null,
+   "quote": {
+    "usd": 0.11,
     "duration": "5s",
     "resolution": "768P",
     "aspect_ratio": "16:9"
@@ -9871,13 +12144,16 @@
     "aspectRatios": [
      "auto",
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "9:21"
     ],
     "promptCharacterLimit": 1500,
     "combineImages": true,
@@ -9887,6 +12163,75 @@
     "inpaint": {
      "usd": 0.04,
      "diem": 0.04
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
+  "seedream-v5-5-edit": {
+   "id": "seedream-v5-5-edit",
+   "name": "Seedream V5.5",
+   "privacy": "anonymized",
+   "uncensored": true,
+   "offline": false,
+   "constraints": {
+    "aspectRatios": [
+     "auto",
+     "1:1",
+     "3:2",
+     "16:9",
+     "21:9",
+     "9:16",
+     "2:3",
+     "3:4",
+     "4:3"
+    ],
+    "promptCharacterLimit": 10000,
+    "combineImages": true,
+    "maxInputImages": 10,
+    "singleImageAspectRatio": true,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "1.5K",
+     "2K",
+     "4K"
+    ],
+    "supportsTransparentBackground": true
+   },
+   "pricing": {
+    "inpaint": {
+     "usd": 0.0255,
+     "diem": 0.0255
+    },
+    "resolutions": {
+     "1K": {
+      "usd": 0.0255,
+      "diem": 0.0255
+     },
+     "1.5K": {
+      "usd": 0.034,
+      "diem": 0.034
+     },
+     "2K": {
+      "usd": 0.051,
+      "diem": 0.051
+     },
+     "4K": {
+      "usd": 0.102,
+      "diem": 0.102
+     }
+    },
+    "inputImages": {
+     "included": 0,
+     "additional": {
+      "usd": 0.010199235000000001,
+      "diem": 0.010199235000000001
+     }
     }
    },
    "sets": [],
@@ -9906,13 +12251,16 @@
     "aspectRatios": [
      "auto",
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "9:21"
     ],
     "promptCharacterLimit": 1500,
     "combineImages": true,
@@ -9941,14 +12289,22 @@
     "aspectRatios": [
      "auto",
      "1:1",
-     "16:9",
-     "9:16",
-     "3:4",
+     "4:3",
      "3:2",
-     "2:3"
+     "16:9",
+     "2:1",
+     "19.5:9",
+     "20:9",
+     "3:4",
+     "2:3",
+     "9:16",
+     "1:2",
+     "9:19.5",
+     "9:20"
     ],
     "promptCharacterLimit": 7500,
     "combineImages": true,
+    "maxInputImages": 5,
     "singleImageAspectRatio": true,
     "defaultResolution": "1K",
     "resolutions": [
@@ -9986,61 +12342,6 @@
    "style_references": false,
    "deprecation": null
   },
-  "grok-imagine-quality-edit": {
-   "id": "grok-imagine-quality-edit",
-   "name": "Grok Imagine High Quality",
-   "privacy": "private",
-   "uncensored": false,
-   "offline": false,
-   "constraints": {
-    "aspectRatios": [
-     "auto",
-     "1:1",
-     "16:9",
-     "9:16",
-     "3:4",
-     "3:2",
-     "2:3"
-    ],
-    "promptCharacterLimit": 7500,
-    "combineImages": true,
-    "singleImageAspectRatio": true,
-    "defaultResolution": "1K",
-    "resolutions": [
-     "1K",
-     "2K"
-    ]
-   },
-   "pricing": {
-    "inpaint": {
-     "usd": 0.06,
-     "diem": 0.06
-    },
-    "resolutions": {
-     "1K": {
-      "usd": 0.06,
-      "diem": 0.06
-     },
-     "2K": {
-      "usd": 0.09,
-      "diem": 0.09
-     }
-    },
-    "inputImages": {
-     "included": 0,
-     "additional": {
-      "usd": 0.011500000000000002,
-      "diem": 0.011500000000000002
-     }
-    }
-   },
-   "sets": [],
-   "traits": [],
-   "source": "",
-   "web_search": false,
-   "style_references": false,
-   "deprecation": null
-  },
   "grok-imagine-image-2-0-edit": {
    "id": "grok-imagine-image-2-0-edit",
    "name": "Grok Imagine 2.0",
@@ -10051,14 +12352,24 @@
     "aspectRatios": [
      "auto",
      "1:1",
-     "16:9",
-     "9:16",
-     "3:4",
+     "4:3",
      "3:2",
-     "2:3"
+     "16:9",
+     "2:1",
+     "19.5:9",
+     "20:9",
+     "21:9",
+     "5:2",
+     "3:4",
+     "2:3",
+     "9:16",
+     "1:2",
+     "9:19.5",
+     "9:20"
     ],
     "promptCharacterLimit": 7500,
     "combineImages": true,
+    "maxInputImages": 5,
     "singleImageAspectRatio": true,
     "defaultResolution": "1K",
     "resolutions": [
@@ -10112,6 +12423,106 @@
       "medium": {
        "usd": 0.1,
        "diem": 0.1
+      }
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
+  "krea-3-edit": {
+   "id": "krea-3-edit",
+   "name": "Krea 3",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "aspectRatios": [
+     "auto",
+     "1:1",
+     "3:2",
+     "16:9",
+     "21:9",
+     "9:16",
+     "2:3",
+     "3:4",
+     "4:5"
+    ],
+    "promptCharacterLimit": 10000,
+    "combineImages": true,
+    "maxInputImages": 8,
+    "singleImageAspectRatio": true,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K",
+     "4K"
+    ],
+    "defaultQuality": "high",
+    "qualities": [
+     "medium",
+     "high"
+    ]
+   },
+   "pricing": {
+    "inpaint": {
+     "usd": 0.07,
+     "diem": 0.07
+    },
+    "resolutions": {
+     "1K": {
+      "usd": 0.07,
+      "diem": 0.07
+     },
+     "2K": {
+      "usd": 0.1,
+      "diem": 0.1
+     },
+     "4K": {
+      "usd": 0.15,
+      "diem": 0.15
+     }
+    },
+    "inputImages": {
+     "included": 0,
+     "additional": {
+      "usd": 0.024999850000000004,
+      "diem": 0.024999850000000004
+     }
+    },
+    "quality": {
+     "1K": {
+      "medium": {
+       "usd": 0.04,
+       "diem": 0.04
+      },
+      "high": {
+       "usd": 0.07,
+       "diem": 0.07
+      }
+     },
+     "2K": {
+      "medium": {
+       "usd": 0.08,
+       "diem": 0.08
+      },
+      "high": {
+       "usd": 0.1,
+       "diem": 0.1
+      }
+     },
+     "4K": {
+      "medium": {
+       "usd": 0.13,
+       "diem": 0.13
+      },
+      "high": {
+       "usd": 0.15,
+       "diem": 0.15
       }
      }
     }
@@ -10203,7 +12614,7 @@
     ],
     "promptCharacterLimit": 5000,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 9,
     "singleImageAspectRatio": true,
     "defaultResolution": "1K",
     "resolutions": [
@@ -10244,7 +12655,7 @@
     ],
     "promptCharacterLimit": 3000,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 8,
     "singleImageAspectRatio": true
    },
    "pricing": {
@@ -10287,7 +12698,7 @@
     ],
     "promptCharacterLimit": 32000,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 10,
     "singleImageAspectRatio": true,
     "defaultResolution": "1K",
     "resolutions": [
@@ -10323,6 +12734,130 @@
    "style_references": false,
    "deprecation": null
   },
+  "flux-3-1-image-edit": {
+   "id": "flux-3-1-image-edit",
+   "name": "Flux 3.1",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "aspectRatios": [
+     "auto",
+     "1:1",
+     "21:9",
+     "2:1",
+     "16:9",
+     "3:2",
+     "7:5",
+     "4:3",
+     "5:4",
+     "4:5",
+     "3:4",
+     "5:7",
+     "2:3",
+     "9:16",
+     "1:2"
+    ],
+    "promptCharacterLimit": 32000,
+    "combineImages": true,
+    "maxInputImages": 10,
+    "singleImageAspectRatio": true,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K",
+     "4K"
+    ]
+   },
+   "pricing": {
+    "inpaint": {
+     "usd": 0.04,
+     "diem": 0.04
+    },
+    "resolutions": {
+     "1K": {
+      "usd": 0.04,
+      "diem": 0.04
+     },
+     "2K": {
+      "usd": 0.07,
+      "diem": 0.07
+     },
+     "4K": {
+      "usd": 0.33,
+      "diem": 0.33
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
+  "flux-3-1-image-fast-edit": {
+   "id": "flux-3-1-image-fast-edit",
+   "name": "Flux 3.1 Fast",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "aspectRatios": [
+     "auto",
+     "1:1",
+     "21:9",
+     "2:1",
+     "16:9",
+     "3:2",
+     "7:5",
+     "4:3",
+     "5:4",
+     "4:5",
+     "3:4",
+     "5:7",
+     "2:3",
+     "9:16",
+     "1:2"
+    ],
+    "promptCharacterLimit": 32000,
+    "combineImages": true,
+    "maxInputImages": 10,
+    "singleImageAspectRatio": true,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K",
+     "4K"
+    ]
+   },
+   "pricing": {
+    "inpaint": {
+     "usd": 0.02,
+     "diem": 0.02
+    },
+    "resolutions": {
+     "1K": {
+      "usd": 0.02,
+      "diem": 0.02
+     },
+     "2K": {
+      "usd": 0.05,
+      "diem": 0.05
+     },
+     "4K": {
+      "usd": 0.13,
+      "diem": 0.13
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
   "gpt-image-2-5-flare-edit": {
    "id": "gpt-image-2-5-flare-edit",
    "name": "GPT Image 2.5 Flare",
@@ -10333,17 +12868,20 @@
     "aspectRatios": [
      "auto",
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "9:21"
     ],
     "promptCharacterLimit": 10000,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 16,
     "singleImageAspectRatio": true,
     "defaultResolution": "1K",
     "resolutions": [
@@ -10447,17 +12985,20 @@
     "aspectRatios": [
      "auto",
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "9:21"
     ],
     "promptCharacterLimit": 10000,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 16,
     "singleImageAspectRatio": true,
     "defaultResolution": "1K",
     "resolutions": [
@@ -10551,6 +13092,240 @@
    "style_references": false,
    "deprecation": null
   },
+  "gpt-image-2-6-sunburst-edit": {
+   "id": "gpt-image-2-6-sunburst-edit",
+   "name": "GPT Image 2.6 Sunburst Edit",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "aspectRatios": [
+     "auto",
+     "1:1",
+     "5:4",
+     "4:3",
+     "3:2",
+     "16:9",
+     "21:9",
+     "4:5",
+     "3:4",
+     "2:3",
+     "9:16",
+     "9:21"
+    ],
+    "promptCharacterLimit": 10000,
+    "combineImages": true,
+    "maxInputImages": 16,
+    "singleImageAspectRatio": true,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K",
+     "4K"
+    ],
+    "defaultQuality": "high",
+    "qualities": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "supportsTransparentBackground": true
+   },
+   "pricing": {
+    "inpaint": {
+     "usd": 0.1,
+     "diem": 0.1
+    },
+    "resolutions": {
+     "1K": {
+      "usd": 0.1,
+      "diem": 0.1
+     },
+     "2K": {
+      "usd": 0.16,
+      "diem": 0.16
+     },
+     "4K": {
+      "usd": 0.25,
+      "diem": 0.25
+     }
+    },
+    "inputImages": {
+     "included": 1,
+     "additional": {
+      "usd": 0.010500000000000002,
+      "diem": 0.010500000000000002
+     }
+    },
+    "quality": {
+     "1K": {
+      "high": {
+       "usd": 0.1,
+       "diem": 0.1
+      },
+      "low": {
+       "usd": 0.06,
+       "diem": 0.06
+      },
+      "medium": {
+       "usd": 0.09,
+       "diem": 0.09
+      }
+     },
+     "2K": {
+      "high": {
+       "usd": 0.16,
+       "diem": 0.16
+      },
+      "low": {
+       "usd": 0.09,
+       "diem": 0.09
+      },
+      "medium": {
+       "usd": 0.14,
+       "diem": 0.14
+      }
+     },
+     "4K": {
+      "high": {
+       "usd": 0.25,
+       "diem": 0.25
+      },
+      "low": {
+       "usd": 0.13,
+       "diem": 0.13
+      },
+      "medium": {
+       "usd": 0.21,
+       "diem": 0.21
+      }
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
+  "gpt-image-2-6-flare-edit": {
+   "id": "gpt-image-2-6-flare-edit",
+   "name": "GPT Image 2.6 Flare Edit",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "aspectRatios": [
+     "auto",
+     "1:1",
+     "5:4",
+     "4:3",
+     "3:2",
+     "16:9",
+     "21:9",
+     "4:5",
+     "3:4",
+     "2:3",
+     "9:16",
+     "9:21"
+    ],
+    "promptCharacterLimit": 10000,
+    "combineImages": true,
+    "maxInputImages": 16,
+    "singleImageAspectRatio": true,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K",
+     "4K"
+    ],
+    "defaultQuality": "high",
+    "qualities": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "supportsTransparentBackground": true
+   },
+   "pricing": {
+    "inpaint": {
+     "usd": 0.1,
+     "diem": 0.1
+    },
+    "resolutions": {
+     "1K": {
+      "usd": 0.1,
+      "diem": 0.1
+     },
+     "2K": {
+      "usd": 0.16,
+      "diem": 0.16
+     },
+     "4K": {
+      "usd": 0.25,
+      "diem": 0.25
+     }
+    },
+    "inputImages": {
+     "included": 1,
+     "additional": {
+      "usd": 0.010500000000000002,
+      "diem": 0.010500000000000002
+     }
+    },
+    "quality": {
+     "1K": {
+      "high": {
+       "usd": 0.1,
+       "diem": 0.1
+      },
+      "low": {
+       "usd": 0.06,
+       "diem": 0.06
+      },
+      "medium": {
+       "usd": 0.09,
+       "diem": 0.09
+      }
+     },
+     "2K": {
+      "high": {
+       "usd": 0.16,
+       "diem": 0.16
+      },
+      "low": {
+       "usd": 0.09,
+       "diem": 0.09
+      },
+      "medium": {
+       "usd": 0.14,
+       "diem": 0.14
+      }
+     },
+     "4K": {
+      "high": {
+       "usd": 0.25,
+       "diem": 0.25
+      },
+      "low": {
+       "usd": 0.13,
+       "diem": 0.13
+      },
+      "medium": {
+       "usd": 0.21,
+       "diem": 0.21
+      }
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
   "gpt-image-2-edit": {
    "id": "gpt-image-2-edit",
    "name": "GPT Image 2",
@@ -10560,17 +13335,20 @@
    "constraints": {
     "aspectRatios": [
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "9:21"
     ],
     "promptCharacterLimit": 10000,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 16,
     "singleImageAspectRatio": true,
     "defaultResolution": "1K",
     "resolutions": [
@@ -10678,7 +13456,7 @@
     ],
     "promptCharacterLimit": 5000,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 10,
     "singleImageAspectRatio": true,
     "supportsTransparentBackground": true
    },
@@ -10788,6 +13566,111 @@
    "style_references": false,
    "deprecation": null
   },
+  "ideogram-v4-6-edit": {
+   "id": "ideogram-v4-6-edit",
+   "name": "Ideogram V4.6",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "aspectRatios": [
+     "auto",
+     "1:1",
+     "3:2",
+     "16:9",
+     "9:16",
+     "2:3",
+     "3:4",
+     "4:5"
+    ],
+    "promptCharacterLimit": 10000,
+    "combineImages": true,
+    "maxInputImages": 5,
+    "singleImageAspectRatio": true,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K",
+     "4K"
+    ],
+    "defaultQuality": "high",
+    "qualities": [
+     "low",
+     "medium",
+     "high"
+    ]
+   },
+   "pricing": {
+    "inpaint": {
+     "usd": 0.28,
+     "diem": 0.28
+    },
+    "resolutions": {
+     "1K": {
+      "usd": 0.28,
+      "diem": 0.28
+     },
+     "2K": {
+      "usd": 0.28,
+      "diem": 0.28
+     },
+     "4K": {
+      "usd": 0.75,
+      "diem": 0.75
+     }
+    },
+    "quality": {
+     "1K": {
+      "high": {
+       "usd": 0.28,
+       "diem": 0.28
+      },
+      "low": {
+       "usd": 0.04,
+       "diem": 0.04
+      },
+      "medium": {
+       "usd": 0.08,
+       "diem": 0.08
+      }
+     },
+     "2K": {
+      "high": {
+       "usd": 0.28,
+       "diem": 0.28
+      },
+      "low": {
+       "usd": 0.04,
+       "diem": 0.04
+      },
+      "medium": {
+       "usd": 0.08,
+       "diem": 0.08
+      }
+     },
+     "4K": {
+      "high": {
+       "usd": 0.75,
+       "diem": 0.75
+      },
+      "low": {
+       "usd": 0.08,
+       "diem": 0.08
+      },
+      "medium": {
+       "usd": 0.25,
+       "diem": 0.25
+      }
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
   "nano-banana-2-edit": {
    "id": "nano-banana-2-edit",
    "name": "Nano Banana 2",
@@ -10798,17 +13681,23 @@
     "aspectRatios": [
      "auto",
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:1",
+     "8:1",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "1:4",
+     "1:8"
     ],
     "promptCharacterLimit": 32768,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 14,
     "singleImageAspectRatio": true,
     "defaultResolution": "1K",
     "resolutions": [
@@ -10834,6 +13723,13 @@
      "4K": {
       "usd": 0.19,
       "diem": 0.19
+     }
+    },
+    "inputImages": {
+     "included": 1,
+     "additional": {
+      "usd": 0.000644,
+      "diem": 0.000644
      }
     }
    },
@@ -10854,17 +13750,23 @@
     "aspectRatios": [
      "auto",
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:1",
+     "8:1",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "1:4",
+     "1:8"
     ],
     "promptCharacterLimit": 32768,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 14,
     "singleImageAspectRatio": true,
     "defaultResolution": "1K",
     "resolutions": [
@@ -10891,6 +13793,13 @@
       "usd": 0.19,
       "diem": 0.19
      }
+    },
+    "inputImages": {
+     "included": 1,
+     "additional": {
+      "usd": 0.0019320000000000003,
+      "diem": 0.0019320000000000003
+     }
     }
    },
    "sets": [],
@@ -10910,17 +13819,23 @@
     "aspectRatios": [
      "auto",
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:1",
+     "8:1",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "1:4",
+     "1:8"
     ],
     "promptCharacterLimit": 32768,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 14,
     "singleImageAspectRatio": true,
     "defaultResolution": "1K",
     "resolutions": [
@@ -10966,23 +13881,36 @@
     "aspectRatios": [
      "auto",
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
      "21:9",
-     "9:16",
-     "2:3",
+     "4:1",
+     "8:1",
+     "4:5",
      "3:4",
-     "4:5"
+     "2:3",
+     "9:16",
+     "1:4",
+     "1:8"
     ],
     "promptCharacterLimit": 10000,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 14,
     "singleImageAspectRatio": true
    },
    "pricing": {
     "inpaint": {
      "usd": 0.06,
      "diem": 0.06
+    },
+    "inputImages": {
+     "included": 1,
+     "additional": {
+      "usd": 0.000322,
+      "diem": 0.000322
+     }
     }
    },
    "sets": [],
@@ -11012,13 +13940,21 @@
      "4:5"
     ],
     "promptCharacterLimit": 6000,
-    "combineImages": false,
+    "combineImages": true,
+    "maxInputImages": 9,
     "singleImageAspectRatio": false
    },
    "pricing": {
     "inpaint": {
      "usd": 0.06,
      "diem": 0.06
+    },
+    "inputImages": {
+     "included": 1,
+     "additional": {
+      "usd": 0.0034500000000000004,
+      "diem": 0.0034500000000000004
+     }
     }
    },
    "sets": [],
@@ -11048,13 +13984,87 @@
      "4:5"
     ],
     "promptCharacterLimit": 6000,
-    "combineImages": false,
+    "combineImages": true,
+    "maxInputImages": 9,
     "singleImageAspectRatio": false
    },
    "pricing": {
     "inpaint": {
      "usd": 0.13,
      "diem": 0.13
+    },
+    "inputImages": {
+     "included": 1,
+     "additional": {
+      "usd": 0.0034500000000000004,
+      "diem": 0.0034500000000000004
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
+  "minimax-h3-image-edit": {
+   "id": "minimax-h3-image-edit",
+   "name": "MiniMax H3 Image",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "aspectRatios": [
+     "auto",
+     "1:1",
+     "5:4",
+     "4:3",
+     "3:2",
+     "16:9",
+     "21:9",
+     "4:5",
+     "3:4",
+     "2:3",
+     "9:16",
+     "9:21"
+    ],
+    "promptCharacterLimit": 10000,
+    "combineImages": true,
+    "maxInputImages": 16,
+    "singleImageAspectRatio": true,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K",
+     "4K"
+    ]
+   },
+   "pricing": {
+    "inpaint": {
+     "usd": 0.06,
+     "diem": 0.06
+    },
+    "resolutions": {
+     "1K": {
+      "usd": 0.06,
+      "diem": 0.06
+     },
+     "2K": {
+      "usd": 0.06,
+      "diem": 0.06
+     },
+     "4K": {
+      "usd": 0.12,
+      "diem": 0.12
+     }
+    },
+    "inputImages": {
+     "included": 1,
+     "additional": {
+      "usd": 0.019374050000000004,
+      "diem": 0.019374050000000004
+     }
     }
    },
    "sets": [],
@@ -11083,7 +14093,7 @@
     ],
     "promptCharacterLimit": 10000,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 10,
     "singleImageAspectRatio": true
    },
    "pricing": {
@@ -11119,7 +14129,7 @@
     ],
     "promptCharacterLimit": 10000,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 14,
     "singleImageAspectRatio": true
    },
    "pricing": {
@@ -11145,16 +14155,20 @@
     "aspectRatios": [
      "auto",
      "1:1",
+     "5:4",
+     "4:3",
      "3:2",
      "16:9",
-     "9:16",
-     "2:3",
+     "21:9",
+     "4:5",
      "3:4",
-     "4:3"
+     "2:3",
+     "9:16",
+     "9:21"
     ],
     "promptCharacterLimit": 10000,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 10,
     "singleImageAspectRatio": true,
     "defaultResolution": "1K",
     "resolutions": [
@@ -11211,7 +14225,7 @@
     ],
     "promptCharacterLimit": 10000,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 14,
     "singleImageAspectRatio": true
    },
    "pricing": {
@@ -11361,7 +14375,7 @@
     ],
     "promptCharacterLimit": 10000,
     "combineImages": true,
-    "maxInputImages": 6,
+    "maxInputImages": 10,
     "singleImageAspectRatio": true,
     "defaultResolution": "1K",
     "resolutions": [
@@ -11439,6 +14453,178 @@
    "sets": [],
    "traits": [],
    "source": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
+  "kling-v4-image-edit": {
+   "id": "kling-v4-image-edit",
+   "name": "Kling Image 4.0",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "aspectRatios": [
+     "auto",
+     "1:1",
+     "16:9",
+     "9:16",
+     "4:3",
+     "3:4",
+     "3:2",
+     "2:3",
+     "21:9"
+    ],
+    "promptCharacterLimit": 32768,
+    "combineImages": true,
+    "maxInputImages": 10,
+    "singleImageAspectRatio": true,
+    "defaultResolution": "2K",
+    "resolutions": [
+     "2K",
+     "4K"
+    ]
+   },
+   "pricing": {
+    "inpaint": {
+     "usd": 0.08,
+     "diem": 0.08
+    },
+    "resolutions": {
+     "2K": {
+      "usd": 0.08,
+      "diem": 0.08
+     },
+     "4K": {
+      "usd": 0.12,
+      "diem": 0.12
+     }
+    },
+    "inputImages": {
+     "included": 0,
+     "additional": {
+      "usd": 0.0036800000000000005,
+      "diem": 0.0036800000000000005
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
+  "mai-image-2-7-edit": {
+   "id": "mai-image-2-7-edit",
+   "name": "MAI Image 2.7",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "aspectRatios": [
+     "1:1",
+     "16:9",
+     "9:16",
+     "4:3",
+     "3:4",
+     "3:2",
+     "2:3"
+    ],
+    "promptCharacterLimit": 32000,
+    "combineImages": true,
+    "maxInputImages": 5,
+    "singleImageAspectRatio": true,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K"
+    ],
+    "supportsTransparentBackground": true
+   },
+   "pricing": {
+    "inpaint": {
+     "usd": 0.06,
+     "diem": 0.06
+    },
+    "resolutions": {
+     "1K": {
+      "usd": 0.06,
+      "diem": 0.06
+     },
+     "2K": {
+      "usd": 0.18,
+      "diem": 0.18
+     }
+    },
+    "inputImages": {
+     "included": 1,
+     "additional": {
+      "usd": 0.009430000000000003,
+      "diem": 0.009430000000000003
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
+   "web_search": false,
+   "style_references": false,
+   "deprecation": null
+  },
+  "mai-image-2-7-flash-edit": {
+   "id": "mai-image-2-7-flash-edit",
+   "name": "MAI Image 2.7 Flash",
+   "privacy": "anonymized",
+   "uncensored": false,
+   "offline": false,
+   "constraints": {
+    "aspectRatios": [
+     "1:1",
+     "16:9",
+     "9:16",
+     "4:3",
+     "3:4",
+     "3:2",
+     "2:3"
+    ],
+    "promptCharacterLimit": 32000,
+    "combineImages": true,
+    "maxInputImages": 5,
+    "singleImageAspectRatio": true,
+    "defaultResolution": "1K",
+    "resolutions": [
+     "1K",
+     "2K"
+    ],
+    "supportsTransparentBackground": true
+   },
+   "pricing": {
+    "inpaint": {
+     "usd": 0.02,
+     "diem": 0.02
+    },
+    "resolutions": {
+     "1K": {
+      "usd": 0.02,
+      "diem": 0.02
+     },
+     "2K": {
+      "usd": 0.06,
+      "diem": 0.06
+     }
+    },
+    "inputImages": {
+     "included": 1,
+     "additional": {
+      "usd": 0.00299,
+      "diem": 0.00299
+     }
+    }
+   },
+   "sets": [],
+   "traits": [],
+   "source": "",
    "web_search": false,
    "style_references": false,
    "deprecation": null

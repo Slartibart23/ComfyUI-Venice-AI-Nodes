@@ -4,6 +4,11 @@
 - New: **Venice AI · slarti-prompt**: copy of [slarti-prompt](https://github.com/Slartibart23/slarti-prompt) v1.0.0 with its own node ID:
   `part_1` and `part_2` with 0–10 inserts before, between and after them, `{a|b|c}` and `__name__` wildcards from
   `ComfyUI/user/slarti-prompt/wildcards/`, wildcards off freezes the seed
+- Image Edit: ten image inputs (`image_1` … `image_10`) instead of six; with `extra_images` up to 16 images
+  (GPT Image 2.x and MiniMax H3 Image take 16, Nano Banana and Seedream V4/V5 Lite 14)
+- Model list snapshot and docs/MODELS.md updated: new e.g. Seedream V5.5, Flux 3.1, GPT Image 2.6, Kling 4.0,
+  MiniMax H3 Hyper/Chili, Seedance 2.5 Flash, Topaz video tools; removed by Venice: Grok Imagine High Quality,
+  ImagineArt 1.5 Pro, Seedance 1.5 Pro, Seedance 2.5 US
 
 ## 1.1.0
 - New: **Venice AI · Image Edit**: every Venice edit model (29 today); one image → edit, several

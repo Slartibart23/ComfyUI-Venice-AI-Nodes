@@ -13,7 +13,7 @@ model list. Plus three save/load helper nodes.
 | Node | What it does |
 |---|---|
 | **Venice AI · Image** | Text to image with every Venice image model |
-| **Venice AI · Image Edit** | Edit one image, or build a new one from several reference images (up to 10, depending on the model) |
+| **Venice AI · Image Edit** | Edit one image, or build a new one from several reference images (up to 16, depending on the model) |
 | **Venice AI · Video** | Text / image / reference / video to video with every Venice video model |
 | **Venice AI · Video Save Plus 🎬** | Save MP4 + audio, workflow PNG/JSON and prompt `.txt` to any folder (from [ComfyUI-CustomVideoSave](https://github.com/Slartibart23/ComfyUI-CustomVideoSave) v2.1.0) |
 | **Venice AI · Save Image + Prompt TXT** | Save images with the prompt as `.txt`, reveal / copy / delete buttons (from [ComfyUI_SaveImagePlusPrompt](https://github.com/Slartibart23/ComfyUI_SaveImagePlusPrompt_v1.4.0_save-node_prompt-txt_reveal-copy-delete-buttons) v1.4.1) |
@@ -116,7 +116,7 @@ Typical wiring without re-encoding:
 
 ## Venice AI · Image Edit
 
-* `image_1` is the image to edit; `image_2` … `image_6` and `extra_images` (batch) add references,
+* `image_1` is the image to edit; `image_2` … `image_10` and `extra_images` (batch) add references,
   e.g. *"the woman from image 1 sits on the sofa from image 2"*. Images may have different sizes.
 * The model list shows how many input images each model combines (`max 6 img`, `1 img` = only one,
   `multi img` = several, no limit stated by Venice). More images than allowed stop the run before
