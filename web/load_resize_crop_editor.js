@@ -10,6 +10,9 @@ const { api } = window.comfyAPI.api;
 
 const NODE_NAME = "VeniceAI_LoadAndResizeImageWithFilename";
 const HANDLE = 7; // handle half-size in CSS px
+const RATIO_PRESETS = ["free", "1:1", "2:3", "3:4", "9:16"];
+const MAX_BACKING_PX = 3072; // longest side of the preview canvas bitmap
+const DEFAULT_SIZE = [460, 900];
 const FILL_CSS = {
   yellow: "#ffff00", red: "#ff0000", green: "#00ff00",
   blue: "#0000ff", white: "#ffffff", black: "#000000",
@@ -133,8 +136,25 @@ function setupEditor(node) {
     else data.strokes = [];
     save();
   });
+  // rectangle presets: aspect ratio in image pixels (width:height, portrait), ⇄ = landscape
+  const rectTools = el("span", "display:inline-flex;gap:4px;align-items:center;");
+  const ratioSelect = el("select", "font:12px sans-serif;background:#333;color:#ddd;border:1px solid #555;border-radius:4px;padding:0 2px;");
+  ratioSelect.title = "Lock the rectangle to an aspect ratio (of the image pixels)";
+  for (const v of RATIO_PRESETS) ratioSelect.append(new Option(v, v));
+  ratioSelect.value = RATIO_PRESETS.includes(node.properties?.lrifRatio) ? node.properties.lrifRatio : "free";
+  ratioSelect.addEventListener("pointerdown", (e) => e.stopPropagation());
+  ratioSelect.addEventListener("change", () => {
+    node.properties.lrifRatio = ratioSelect.value;
+    applyRatioToRect();
+  });
+  const flipBtn = mkBtn("⇄", "Portrait / landscape (2:3 ↔ 3:2)", () => {
+    node.properties.lrifLandscape = !node.properties.lrifLandscape;
+    applyRatioToRect();
+  });
+  rectTools.append(ratioSelect, flipBtn);
+  const bigBtn = mkBtn("⤢", "Open the preview large (Esc closes)", () => toggleBig());
   const modeHint = el("span", "font:11px sans-serif;color:var(--descrip-text,#999);");
-  bar.append(toolButtons, clearBtn, modeHint);
+  bar.append(toolButtons, rectTools, clearBtn, bigBtn, modeHint);
 
   function setTool(t) {
     tool = t;
@@ -145,13 +165,47 @@ function setupEditor(node) {
   node.addDOMWidget("crop_editor", "LRIFCropEditor", wrapper, {
     serialize: false,
     hideOnZoom: false,
-    getMinHeight: () => 220,
+    getMinHeight: () => 300,
   });
   setTimeout(() => {
-    if (node.size[0] < 360 || node.size[1] < 620) {
-      node.setSize([Math.max(node.size[0], 360), Math.max(node.size[1], 620)]);
+    if (node.size[0] < DEFAULT_SIZE[0] || node.size[1] < DEFAULT_SIZE[1]) {
+      node.setSize([Math.max(node.size[0], DEFAULT_SIZE[0]), Math.max(node.size[1], DEFAULT_SIZE[1])]);
     }
   }, 0);
+
+  // -------------------------------------------------------- large view
+  // ⤢ moves the toolbar and the preview into a big overlay above ComfyUI and back
+  let overlay = null;
+  function onBigKey(e) {
+    if (e.key === "Escape" && overlay) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleBig(false);
+    }
+  }
+  function toggleBig(open = !overlay) {
+    if (open && !overlay) {
+      overlay = el("div", "position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;");
+      const panel = el("div", "width:92vw;height:92vh;display:flex;flex-direction:column;gap:4px;padding:8px;box-sizing:border-box;background:var(--comfy-menu-bg,#222);border:1px solid #555;border-radius:8px;");
+      panel.append(bar, info, canvasBox);
+      overlay.append(panel);
+      overlay.addEventListener("pointerdown", (e) => { if (e.target === overlay) toggleBig(false); });
+      overlay.addEventListener("contextmenu", (e) => e.preventDefault());
+      document.body.append(overlay);
+      window.addEventListener("keydown", onBigKey, true);
+      bigBtn.textContent = "✕";
+      bigBtn.title = "Close the large preview (Esc)";
+    } else if (!open && overlay) {
+      wrapper.append(bar, info, canvasBox);
+      overlay.remove();
+      overlay = null;
+      window.removeEventListener("keydown", onBigKey, true);
+      bigBtn.textContent = "⤢";
+      bigBtn.title = "Open the preview large (Esc closes)";
+    }
+    hover = null;
+    draw();
+  }
 
   // -------------------------------------------------------------- state
   let data = parseData(dataWidget.value);
@@ -275,6 +329,75 @@ function setupEditor(node) {
     return null;
   }
 
+  // ------------------------------------------------- aspect ratio presets
+  // width / height in image pixels, null = free
+  function lockedRatio() {
+    const v = ratioSelect.value;
+    if (!v || v === "free") return null;
+    const [a, b] = v.split(":").map(Number);
+    return node.properties?.lrifLandscape ? b / a : a / b;
+  }
+
+  // rectangle from a fixed anchor point towards the pointer, with the locked ratio,
+  // kept inside the image (all values relative 0..1)
+  function ratioFromAnchor(ax, ay, px, py, r) {
+    const IW = img.naturalWidth, IH = img.naturalHeight;
+    const sx = px >= ax ? 1 : -1, sy = py >= ay ? 1 : -1;
+    let wPx = Math.abs(px - ax) * IW, hPx = Math.abs(py - ay) * IH;
+    if (wPx > hPx * r) hPx = wPx / r; else wPx = hPx * r;
+    const maxW = (sx > 0 ? 1 - ax : ax) * IW, maxH = (sy > 0 ? 1 - ay : ay) * IH;
+    const f = Math.min(1, wPx ? maxW / wPx : 1, hPx ? maxH / hPx : 1);
+    const w = (wPx * f) / IW, h = (hPx * f) / IH;
+    return [sx > 0 ? ax : ax - w, sy > 0 ? ay : ay - h, w, h];
+  }
+
+  // rectangle around a centre with a given pixel width (or height); too large ->
+  // shrunk to the image, near an edge -> shifted inside
+  function ratioFromCentre(cx, cy, wPx, hPx, r) {
+    const IW = img.naturalWidth, IH = img.naturalHeight;
+    if (wPx != null) hPx = wPx / r; else wPx = hPx * r;
+    const f = Math.min(1, wPx ? IW / wPx : 1, hPx ? IH / hPx : 1);
+    const w = (wPx * f) / IW, h = (hPx * f) / IH;
+    return [Math.min(Math.max(cx - w / 2, 0), 1 - w), Math.min(Math.max(cy - h / 2, 0), 1 - h), w, h];
+  }
+
+  // edge handle with a locked ratio: the opposite edge stays, the other side follows
+  // around the centre line (and is shifted inside the image when needed)
+  function ratioFromEdge(type, rect, dx, dy, r) {
+    const IW = img.naturalWidth, IH = img.naturalHeight;
+    const [x, y, w, h] = rect;
+    if (type === "e" || type === "w") {
+      const A = type === "e" ? x : x + w;                       // edge that stays
+      const M = clamp01(type === "e" ? x + w + dx : x + dx);    // edge under the pointer
+      const wPx = Math.min(Math.abs(M - A) * IW, IH * r);       // the height must fit too
+      const nw = wPx / IW, nh = wPx / r / IH;
+      return [M >= A ? A : A - nw, Math.min(Math.max(y + h / 2 - nh / 2, 0), 1 - nh), nw, nh];
+    }
+    const A = type === "s" ? y : y + h;
+    const M = clamp01(type === "s" ? y + h + dy : y + dy);
+    const hPx = Math.min(Math.abs(M - A) * IH, IW / r);
+    const nh = hPx / IH, nw = (hPx * r) / IW;
+    return [Math.min(Math.max(x + w / 2 - nw / 2, 0), 1 - nw), M >= A ? A : A - nh, nw, nh];
+  }
+
+  // a preset was picked: reshape the rectangle around its centre (same area),
+  // or, with none drawn yet, put the largest rectangle of that ratio in the middle
+  function applyRatioToRect() {
+    const r = lockedRatio();
+    flipBtn.style.background = node.properties?.lrifLandscape ? "#2a6db0" : "#333";
+    if (!r || !img) { draw(); return; }
+    const IW = img.naturalWidth, IH = img.naturalHeight;
+    if (!data.rect || data.rect[2] <= 0 || data.rect[3] <= 0) {
+      const wPx = Math.min(IW, IH * r);
+      data.rect = ratioFromCentre(0.5, 0.5, wPx, null, r);
+    } else {
+      const [x, y, w, h] = data.rect;
+      const area = w * IW * h * IH;
+      data.rect = ratioFromCentre(x + w / 2, y + h / 2, Math.sqrt(area * r), null, r);
+    }
+    save();
+  }
+
   const CURSORS = { nw: "nwse-resize", se: "nwse-resize", ne: "nesw-resize", sw: "nesw-resize", n: "ns-resize", s: "ns-resize", e: "ew-resize", w: "ew-resize", move: "move" };
 
   // ------------------------------------------------------------ drawing
@@ -310,8 +433,18 @@ function setupEditor(node) {
   const shapeCanvas = document.createElement("canvas");
   const tintCanvas = document.createElement("canvas");
 
+  // bitmap pixels per CSS px: screen density times the graph zoom (the node is
+  // scaled with a CSS transform), so the preview stays sharp when zoomed in
+  function pixelScale() {
+    const cw = canvas.clientWidth, ch = canvas.clientHeight;
+    if (!cw || !ch) return 1;
+    const zoom = canvas.getBoundingClientRect().width / cw || 1;
+    const k = (window.devicePixelRatio || 1) * zoom;
+    return Math.max(0.5, Math.min(k, MAX_BACKING_PX / Math.max(cw, ch)));
+  }
+
   function draw() {
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = pixelScale();
     const cw = canvas.clientWidth, ch = canvas.clientHeight;
     if (!cw || !ch) return;
     if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
@@ -324,6 +457,7 @@ function setupEditor(node) {
 
     const m = mode();
     toolButtons.style.display = m === "freehand" ? "inline-flex" : "none";
+    rectTools.style.display = m === "rectangle" ? "inline-flex" : "none";
     clearBtn.style.display = m === "rectangle" || m === "freehand" ? "" : "none";
     modeHint.textContent = {
       MaskEditor: "Mask: right-click → Open in MaskEditor",
@@ -380,7 +514,7 @@ function setupEditor(node) {
       tctx.globalCompositeOperation = "source-over";
 
       // bounding box = what will be passed on; nothing painted = full image
-      const bb = drag ? null : shapeBounds(sctx, box, dpr);
+      const bb = drag ? null : cachedBounds(sctx, box, dpr);
       if (bb || drag) {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.drawImage(tintCanvas, 0, 0);
@@ -429,6 +563,17 @@ function setupEditor(node) {
     ctx.fillRect(x - 2, y - 1, w + 4, 14);
     ctx.fillStyle = "#fff";
     ctx.fillText(text, x, y);
+  }
+
+  // the bounding box scan reads every pixel: only redo it when shape or size changed
+  let boundsKey = "", boundsVal = null;
+  function cachedBounds(sctx, box, dpr) {
+    const key = `${canvas.width}x${canvas.height}|${box.x},${box.y},${box.w}|${dataWidget.value}`;
+    if (key !== boundsKey) {
+      boundsKey = key;
+      boundsVal = shapeBounds(sctx, box, dpr);
+    }
+    return boundsVal;
   }
 
   function shapeBounds(sctx, box, dpr) {
@@ -507,6 +652,21 @@ function setupEditor(node) {
     // rectangle: move or resize from the rect at drag start
     let [x, y, w, h] = drag.rect;
     const dx = p.rx - drag.start.rx, dy = p.ry - drag.start.ry;
+    const r = lockedRatio();
+    if (r && drag.type !== "move") {
+      if (drag.type.length === 2) {
+        // corner (also a new rectangle, drawn as "se" from the start point):
+        // the opposite corner stays, the pointer corner follows with the ratio
+        const ax = drag.type.includes("w") ? x + w : x, ay = drag.type.includes("n") ? y + h : y;
+        const px = clamp01((drag.type.includes("w") ? x : x + w) + dx);
+        const py = clamp01((drag.type.includes("n") ? y : y + h) + dy);
+        data.rect = ratioFromAnchor(ax, ay, px, py, r);
+      } else {
+        data.rect = ratioFromEdge(drag.type, drag.rect, dx, dy, r);
+      }
+      draw();
+      return;
+    }
     if (drag.type === "move") {
       x = Math.min(Math.max(x + dx, 0), 1 - w);
       y = Math.min(Math.max(y + dy, 0), 1 - h);
@@ -585,7 +745,8 @@ function setupEditor(node) {
     hideDefaultPreview();
     const changed = syncFromWidget();
     refreshImage();
-    const look = `${mode()}|${W("fill_color")?.value}`;
+    // zooming the graph changes the on-screen size without a resize event
+    const look = `${mode()}|${W("fill_color")?.value}|${pixelScale().toFixed(2)}`;
     if (changed || look !== lastLook) {
       lastLook = look;
       draw();
@@ -624,9 +785,11 @@ function setupEditor(node) {
   const onRemoved = node.onRemoved;
   node.onRemoved = function () {
     clearInterval(timer);
+    toggleBig(false);
     return onRemoved?.apply(this, arguments);
   };
 
   setTool(tool);
+  flipBtn.style.background = node.properties?.lrifLandscape ? "#2a6db0" : "#333";
   refreshImage(true);
 }
