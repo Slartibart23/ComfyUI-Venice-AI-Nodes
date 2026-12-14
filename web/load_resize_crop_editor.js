@@ -21,11 +21,18 @@ const FILL_CSS = {
 function parseData(text) {
   try {
     const d = JSON.parse(text || "{}");
-    return { rect: Array.isArray(d.rect) ? d.rect : null, strokes: Array.isArray(d.strokes) ? d.strokes : [] };
+    return {
+      rect: Array.isArray(d.rect) ? d.rect : null,
+      strokes: Array.isArray(d.strokes) ? d.strokes : [],
+      src: typeof d.src === "string" && d.src ? d.src : null,
+    };
   } catch {
-    return { rect: null, strokes: [] };
+    return { rect: null, strokes: [], src: null };
   }
 }
+
+// "clipspace/clipspace-painted-masked-123.png [input]" = a file saved by ComfyUI's MaskEditor
+const isClipspace = (value) => /^clipspace\//.test(String(value || "").replace(/\\/g, "/"));
 
 function clamp01(v) {
   return Math.min(1, Math.max(0, v));
@@ -222,10 +229,32 @@ function setupEditor(node) {
     const clean = {};
     if (data.rect) clean.rect = data.rect.map((v) => Math.round(v * 1e5) / 1e5);
     if (data.strokes.length) clean.strokes = data.strokes;
+    if (data.src) clean.src = data.src;
     dataWidget.value = Object.keys(clean).length ? JSON.stringify(clean) : "";
     lastDataValue = dataWidget.value;
     draw();
     node.setDirtyCanvas?.(true, true);
+  }
+
+  // The MaskEditor saves the painted image as a new clipspace/ file and points the
+  // image widget there; remember the file name from before ("src"), so the
+  // filename output keeps it. A normal file picked later drops it again.
+  let lastImage = W("image")?.value;
+  function trackOriginalName() {
+    const v = W("image")?.value;
+    if (v === lastImage) return false;
+    const before = lastImage;
+    lastImage = v;
+    if (!isClipspace(v)) {
+      if (!data.src) return false;
+      data.src = null;
+    } else if (before && !isClipspace(before)) {
+      data.src = String(before).replace(/ \[(input|output|temp)\]$/, "");
+    } else {
+      return false;  // clipspace -> clipspace (painted again): keep the original name
+    }
+    save();
+    return true;
   }
 
   // picks up values set by loading a workflow / undo
@@ -743,7 +772,7 @@ function setupEditor(node) {
   const timer = setInterval(() => {
     if (!node.graph) return;
     hideDefaultPreview();
-    const changed = syncFromWidget();
+    const changed = syncFromWidget() || trackOriginalName();
     refreshImage();
     // zooming the graph changes the on-screen size without a resize event
     const look = `${mode()}|${W("fill_color")?.value}|${pixelScale().toFixed(2)}`;
@@ -779,6 +808,7 @@ function setupEditor(node) {
     }
     data = parseData(dataWidget.value);
     lastDataValue = dataWidget.value;
+    lastImage = W("image")?.value;  // a loaded workflow is no file change
     return r;
   };
 

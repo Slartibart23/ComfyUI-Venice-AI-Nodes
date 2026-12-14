@@ -601,6 +601,15 @@ class PortedNodesTests(unittest.TestCase):
         out = node.SlartiPrompt.execute(part_1="{a|b} __haircolor__", part_2="", wildcards=False, seed=5)[0]
         self.assertEqual(out, "{a|b} __haircolor__")
 
+    def test_load_resize_keeps_name_after_mask_editor(self):
+        mod = __import__(os.path.basename(PACK) + ".ported.load_resize_image_node", fromlist=["x"])
+        cls = next(c for c in vars(mod).values() if isinstance(c, type) and hasattr(c, "_original_name"))
+        clip = "clipspace/clipspace-painted-masked-1797229778556.png [input]"
+        self.assertEqual(cls._original_name(clip, '{"src": "portraits/my photo.png"}'), "my photo")
+        self.assertEqual(cls._original_name(clip, '{"src": "a.jpg [input]", "rect": [0, 0, 1, 1]}'), "a")
+        self.assertEqual(cls._original_name(clip, ""), "")                      # unknown: clipspace name stays
+        self.assertEqual(cls._original_name("photo.png", '{"src": "old.png"}'), "")  # normal file: own name
+
 
 def tearDownModule():
     shutil.rmtree(TMP, ignore_errors=True)

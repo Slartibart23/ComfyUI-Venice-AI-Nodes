@@ -310,6 +310,21 @@ class LoadAndResizeImageWithFilename:
             return {}
         return data if isinstance(data, dict) else {}
 
+    @classmethod
+    def _original_name(cls, image: str, crop_data: str) -> str:
+        """
+        ComfyUI's MaskEditor saves the painted image as a new file in clipspace/ and
+        points the image widget there. The browser part remembers the file name
+        from before ("src" in crop_data), so the filename output keeps it.
+        """
+        if not (image or "").replace("\\", "/").startswith("clipspace/"):
+            return ""
+        src = cls._parse_crop_data(crop_data).get("src")
+        if not isinstance(src, str) or not src.strip():
+            return ""
+        name = re.sub(r"\s*\[(input|output|temp)\]$", "", src.strip())
+        return os.path.splitext(os.path.basename(name.replace("\\", "/")))[0]
+
     @staticmethod
     def _rect_to_pixels(rect, img_w: int, img_h: int) -> Optional[Tuple[int, int, int, int]]:
         """Relative [x, y, w, h] -> clamped pixel box (x0, y0, x1, y1), or None if unusable."""
@@ -425,6 +440,10 @@ class LoadAndResizeImageWithFilename:
 
         # ---- derive filename (stem only, no extension) ----------------
         filename_stem = os.path.splitext(os.path.basename(image_path))[0]
+        if source != "folder":
+            original = self._original_name(image, crop_data)
+            if original:
+                filename_stem = original
 
         # ---- load all frames (GIF / APNG support) ---------------------
         img_pil = Image.open(image_path)

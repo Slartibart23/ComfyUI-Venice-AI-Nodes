@@ -7,6 +7,8 @@
 - Load & Resize Image + Filename: rectangle presets (free, 1:1, 2:3, 3:4, 9:16, ⇄ = landscape) lock the
   rectangle to an aspect ratio of the image pixels; the preview stays sharp at any graph zoom, starts larger
   (460×900) and opens big with ⤢ (Esc closes)
+- Load & Resize Image + Filename: after painting in ComfyUI's MaskEditor the `filename` output keeps the
+  original name instead of `clipspace-painted-masked-…`
 - Image Edit: ten image inputs (`image_1` … `image_10`) instead of six; with `extra_images` up to 16 images
   (GPT Image 2.x and MiniMax H3 Image take 16, Nano Banana and Seedream V4/V5 Lite 14)
 - Model list snapshot and docs/MODELS.md updated: new e.g. Seedream V5.5, Flux 3.1, GPT Image 2.6, Kling 4.0,
