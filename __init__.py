@@ -23,7 +23,7 @@ from .venice_ai.video_node import VeniceVideo
 from .ported import load_resize_image_node, save_image_plus_prompt, video_save_plus
 from .ported.slarti_prompt import SlartiPrompt, ensure_wildcard_dir
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 
 NODE_CLASS_MAPPINGS = {
     "VeniceAI_Image": VeniceImage,
