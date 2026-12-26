@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-venice-ai-nodes"
 description = "Unofficial Venice AI API nodes: every Venice image, image edit (one image or up to 10 references) and video model (prices and censored/uncensored in the model list, per-model durations/resolutions, cheap preview runs, price limit) plus Video Save Plus, Load & Resize Image + Filename and the slarti-prompt prompt builder with wildcards. Needs your own Venice API key. Not affiliated with Venice.ai."
-version = "1.3.0"
+version = "1.4.0"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = []

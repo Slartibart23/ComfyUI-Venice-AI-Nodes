@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.0
 - Changed: images are saved with the standalone node
   [Save Image + Prompt TXT (Copy & Reveal)](https://github.com/Slartibart23/ComfyUI_SaveImagePlusPrompt_v1.4.0_save-node_prompt-txt_reveal-copy-delete-buttons),
   please install it as well. The bundled copy no longer saves: it shows a notice, and a workflow branch that
