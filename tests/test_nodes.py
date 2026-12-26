@@ -592,6 +592,14 @@ class PortedNodesTests(unittest.TestCase):
             self.assertTrue(cls.CATEGORY.startswith("Venice AI"))
             cls.INPUT_TYPES()
 
+    def test_replaced_save_node_only_refuses(self):
+        mod = __import__(os.path.basename(PACK) + ".ported.save_image_plus_prompt", fromlist=["x"])
+        cls = mod.NODE_CLASS_MAPPINGS["VeniceAI_SaveImagePlusPrompt"]
+        self.assertEqual(cls.VALIDATE_INPUTS(images=None), mod.NOTICE)
+        self.assertIn(mod.REPO_URL, mod.NOTICE)
+        with self.assertRaises(RuntimeError):
+            cls().refuse(images=None)
+
     def test_slarti_prompt(self):
         node = __import__(os.path.basename(PACK) + ".ported.slarti_prompt", fromlist=["SlartiPrompt"])
         out = node.SlartiPrompt.execute(part_1="Portrait, {green|green} dress, {glasses|}", part_2="soft light",

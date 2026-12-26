@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+- Changed: images are saved with the standalone node
+  [Save Image + Prompt TXT (Copy & Reveal)](https://github.com/Slartibart23/ComfyUI_SaveImagePlusPrompt_v1.4.0_save-node_prompt-txt_reveal-copy-delete-buttons),
+  please install it as well. The bundled copy no longer saves: it shows a notice, and a workflow branch that
+  still uses it is refused before anything is generated or billed
+- Example workflows 01, 02 and 04 use the standalone node
+
 ## 1.3.0
 - Load & Resize Image + Filename: rectangle presets (free, 1:1, 2:3, 3:4, 9:16, ⇄ = landscape) lock the
   rectangle to an aspect ratio of the image pixels; the preview stays sharp at any graph zoom, starts larger

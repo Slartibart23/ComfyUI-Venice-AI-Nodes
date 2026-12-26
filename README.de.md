@@ -14,12 +14,15 @@ Im Auswahlmenü stehen bei jedem Modell der Preis und ob es zensiert oder unzens
 | **Venice AI · Image Edit** | Bild bearbeiten oder aus mehreren Referenzbildern ein neues bauen |
 | **Venice AI · Video** | Video aus Text, Bild, Referenzbildern oder Video, alle Venice-Videomodelle |
 | **Venice AI · Video Save Plus 🎬** | Video mit Ton, Workflow-PNG/JSON und Prompt-TXT speichern |
-| **Venice AI · Save Image + Prompt TXT** | Bild speichern, Prompt als TXT daneben, Buttons zum Öffnen/Kopieren/Löschen |
 | **Venice AI · Load & Resize Image + Filename** | Bild laden, skalieren, Dateiname, Ordnerserie, Maske |
 | **Venice AI · slarti-prompt** | Prompt aus zwei Teilen und 0–10 Einschüben davor, dazwischen und danach, Wildcards `{a\|b\|c}` und `__name__` |
 
-Die letzten vier sind Kopien deiner eigenen Nodes mit **eigenen IDs und Namen**. Sie laufen
+Die letzten drei sind Kopien deiner eigenen Nodes mit **eigenen IDs und Namen**. Sie laufen
 problemlos neben den Originalen.
+
+**Bilder speichern:** Installiere zusätzlich [Save Image + Prompt TXT (Copy & Reveal)](https://github.com/Slartibart23/ComfyUI_SaveImagePlusPrompt_v1.4.0_save-node_prompt-txt_reveal-copy-delete-buttons);
+die Beispiel-Workflows verwenden sie. ComfyUIs eigene *Save Image*-Node geht auch. Die frühere Kopie in diesem
+Paket speichert nichts mehr: Sie zeigt nur einen Hinweis, und ein Workflow-Zweig mit ihr wird vor dem Start abgelehnt.
 
 ## Modellübersicht und Beispiel-Workflows
 

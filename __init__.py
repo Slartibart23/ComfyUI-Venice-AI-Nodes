@@ -7,13 +7,15 @@ Unofficial ComfyUI nodes for the Venice AI API (not affiliated with Venice.ai):
   * Venice AI · Image Edit   every Venice edit model, one image or several references
   * Venice AI · Video        every Venice video model, text/image/reference/video to video
 
-plus bundled copies of four Slartibart23 nodes with their own IDs and names,
+plus bundled copies of three Slartibart23 nodes with their own IDs and names,
 so they run side by side with the original packs:
 
   * Venice AI · Video Save Plus              (ComfyUI-CustomVideoSave v2.1.0)
-  * Venice AI · Save Image + Prompt TXT      (ComfyUI_SaveImagePlusPrompt v1.4.1)
   * Venice AI · Load & Resize Image + Filename (ComfyUI-LoadResizeImageWithFilenameV02 v2.0.0)
   * Venice AI · slarti-prompt                (slarti-prompt v1.0.0)
+
+Images are saved with the standalone node ComfyUI_SaveImagePlusPrompt; the former copy
+"Venice AI · Save Image + Prompt TXT" only shows a notice.
 """
 
 from .venice_ai import catalog, routes

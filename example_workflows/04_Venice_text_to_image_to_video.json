@@ -229,14 +229,14 @@
   },
   {
    "id": 2,
-   "type": "VeniceAI_SaveImagePlusPrompt",
+   "type": "SaveImagePlusPrompt",
    "pos": [
     900,
-    0
+    -120
    ],
    "size": [
     360,
-    366
+    486
    ],
    "flags": {},
    "order": 3,
@@ -335,6 +335,26 @@
       "name": "preview"
      },
      "link": null
+    },
+    {
+     "localized_name": "start_number_enabled",
+     "name": "start_number_enabled",
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "start_number_enabled"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "start_number",
+     "name": "start_number",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "start_number"
+     },
+     "link": null
     }
    ],
    "outputs": [],
@@ -343,9 +363,8 @@
      "widget_ue_connectable": {},
      "input_ue_unconnectable": {}
     },
-    "cnr_id": "comfyui-venice-ai-nodes",
-    "ver": "b7328545a9a1677a0db9ea9b4d23f9fc06292975",
-    "Node name for S&R": "VeniceAI_SaveImagePlusPrompt"
+    "Node name for S&R": "SaveImagePlusPrompt",
+    "cnr_id": "comfyui-saveimageplusprompt"
    },
    "widgets_values": [
     "",
@@ -356,7 +375,9 @@
     300,
     false,
     false,
-    true
+    true,
+    false,
+    0
    ],
    "widgets_values_named": {
     "custom_path": "",

@@ -2,7 +2,7 @@
 
 ComfyUI nodes for the [Venice AI](https://venice.ai) API: **every Venice image, image edit and video model**
 in one image node, one edit node and one video node, with the price and the censored/uncensored flag right in the
-model list. Plus three save/load helper nodes.
+model list. Plus helper nodes for saving videos, loading images and building prompts.
 
 > **Unofficial.** This project is not affiliated with, endorsed or sponsored by Venice.ai.
 > You need your **own Venice API key**; every generation is billed to your Venice account.
@@ -16,12 +16,15 @@ model list. Plus three save/load helper nodes.
 | **Venice AI · Image Edit** | Edit one image, or build a new one from several reference images (up to 16, depending on the model) |
 | **Venice AI · Video** | Text / image / reference / video to video with every Venice video model |
 | **Venice AI · Video Save Plus 🎬** | Save MP4 + audio, workflow PNG/JSON and prompt `.txt` to any folder (from [ComfyUI-CustomVideoSave](https://github.com/Slartibart23/ComfyUI-CustomVideoSave) v2.1.0) |
-| **Venice AI · Save Image + Prompt TXT** | Save images with the prompt as `.txt`, reveal / copy / delete buttons (from [ComfyUI_SaveImagePlusPrompt](https://github.com/Slartibart23/ComfyUI_SaveImagePlusPrompt_v1.4.0_save-node_prompt-txt_reveal-copy-delete-buttons) v1.4.1) |
 | **Venice AI · Load & Resize Image + Filename** | Load, resize, filename output, folder series, rectangle/freehand mask (from [ComfyUI-LoadResizeImageWithFilenameV02](https://github.com/Slartibart23/ComfyUI-LoadResizeImageWithFilenameV02) v2.1.0) |
 | **Venice AI · slarti-prompt** | Prompt from two parts and 0–10 inserts before, between and after them, `{a\|b\|c}` and `__name__` wildcards (from [slarti-prompt](https://github.com/Slartibart23/slarti-prompt) v1.0.0) |
 
-The four bundled nodes have their **own node IDs, names and server routes**, so they run side by side
+The three bundled nodes have their **own node IDs, names and server routes**, so they run side by side
 with the original packs. All nodes are in the node menu under **Venice AI**.
+
+**Saving images:** install [Save Image + Prompt TXT (Copy & Reveal)](https://github.com/Slartibart23/ComfyUI_SaveImagePlusPrompt_v1.4.0_save-node_prompt-txt_reveal-copy-delete-buttons)
+as well; the example workflows use it. ComfyUI's own *Save Image* works too. The former copy in this pack no longer
+saves anything: it only shows a notice, and a workflow branch that still uses it is refused before it runs.
 
 ## Model overview and example workflows
 
@@ -144,7 +147,5 @@ GPL-3.0, see [LICENSE](LICENSE).
 * *Load & Resize Image + Filename* is based on `LoadAndResizeImage` from
   [ComfyUI-KJNodes](https://github.com/kijai/ComfyUI-KJNodes) by kijai (GPL-3.0); this is why the
   whole pack is GPL-3.0.
-* *Save Image + Prompt TXT* was inspired by LayerUtility's SaveImagePlus from
-  [ComfyUI_LayerStyle](https://github.com/chflame163/ComfyUI_LayerStyle).
 * Venice and Venice.ai are names of their respective owner and are used here only to describe
   compatibility.
